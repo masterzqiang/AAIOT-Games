@@ -1,0 +1,177 @@
+@import "./lettering.wxss";
+@import "./film-ink.wxss";
+@import "./diecut.wxss";
+
+/* 纸张与笔迹只在 book 分包生效。 */
+page {
+  background-color: #fffaf1;
+  background-image:
+    linear-gradient(90deg, rgba(99, 129, 157, .115) 1px, transparent 1px),
+    linear-gradient(rgba(99, 129, 157, .115) 1px, transparent 1px);
+  background-size: 27rpx 27rpx;
+  color: #0e2047;
+}
+.journal {
+  display: flex;
+  flex-direction: column;
+  padding-left: 34rpx;
+  padding-right: 34rpx;
+  color: #0e2047;
+  overflow-x: hidden;
+}
+.journal .tap-down {
+  transform: scale(.94) rotate(-1deg);
+}
+.fill {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.ink-title,
+.pen {
+  font-family: JournalInk, JournalFilm, "Kaiti SC", KaiTi, STKaiti, sans-serif;
+  font-weight: 400;
+  line-height: 1.18;
+  -webkit-text-stroke: .022em;
+}
+.ink-title {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  line-height: 1.13;
+  letter-spacing: -.025em;
+  font-size: 92rpx;
+  color: #0b1d46;
+  transform: rotate(-2.5deg);
+  -webkit-text-stroke: .04em;
+}
+.digits {
+  display: inline-block;
+  font: 400 44rpx/1 JournalNumber, "Helvetica Neue", sans-serif;
+  letter-spacing: -.04em;
+  color: #0c37b9;
+  -webkit-text-stroke: 0;
+}
+.ink-title text,
+.pen text {
+  position: relative;
+}
+.marker {
+  position: absolute;
+  left: -5%;
+  bottom: -4%;
+  width: 110%;
+  height: 33%;
+  transform: rotate(-.5deg);
+  transform-origin: left;
+  pointer-events: none;
+}
+.rays {
+  position: absolute;
+  width: 44rpx;
+  height: 40rpx;
+  top: -15rpx;
+  right: -43rpx;
+  pointer-events: none;
+}
+.arrow {
+  position: relative;
+  width: 52rpx;
+  height: 31rpx;
+}
+.arrow.left {
+  transform: scaleX(-1);
+}
+.washi,
+.target,
+.serial {
+  position: absolute;
+  z-index: 3;
+}
+.washi {
+  left: 31%;
+  top: -5%;
+  width: 38%;
+  height: 13%;
+  filter: drop-shadow(1rpx 2rpx 2rpx rgba(70,43,8,.19));
+}
+.serial {
+  transform: rotate(-9deg);
+  text-align: center;
+}
+.serial::after {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: .1em;
+  left: -2%;
+  bottom: .02em;
+  border-top: .068em solid currentColor;
+  border-radius: 65% 65% 0 0;
+  transform: rotate(-9deg);
+}
+.target {
+  color: #0d2762;
+  white-space: nowrap;
+  transform: rotate(1deg);
+  filter: drop-shadow(1rpx 2rpx 2rpx #482a1427);
+}
+.target .fill {
+  clip-path: polygon(3% 1%, 100% 0, 98% 22%, 100% 43%, 97% 65%, 99% 80%, 96% 100%, 0 100%, 2% 72%, 0 49%, 2% 30%, 1% 21%);
+}
+.picture {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.sticker {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 504/456;
+  filter: drop-shadow(1rpx 5rpx 3rpx rgba(35,36,28,.23));
+}
+.cut {
+  position: absolute;
+  inset: 0;
+  background: #fefaf0;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+.character {
+  position: absolute;
+  left: 3.5714%;
+  top: 3.9474%;
+  width: 92.8572%;
+  height: 92.1052%;
+}
+@keyframes underline {
+  from { transform: scaleX(0) rotate(-2deg); }
+  to { transform: scaleX(1) rotate(-.5deg); }
+}
+@keyframes pop-ink {
+  0% { opacity: 0; transform: rotate(-28deg) scale(.3); }
+  65% { opacity: 1; transform: rotate(8deg) scale(1.17); }
+  100% { opacity: 1; transform: rotate(0) scale(1); }
+}
+@keyframes stick {
+  0% { opacity: 0; transform: scale(1.22) rotate(-11deg) translateY(-9%); }
+  65% { opacity: 1; transform: scale(.96) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.journal.quiet view,
+.journal.quiet image,
+.journal.quiet button {
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal view, .journal image, .journal button {
+    transition: none !important;
+    animation: none !important;
+  }
+}

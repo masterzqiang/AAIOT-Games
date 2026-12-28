@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "mode": "OFFLINE_DEMO_ONLY",
+  "eventTitle": "AAIOT 羽毛球双打赛",
+  "viewerNo": "07",
+  "players": [
+    {
+      "no": "01",
+      "name": "孙可欣",
+      "sex": "F",
+      "avatar": "01"
+    },
+    {
+      "no": "02",
+      "name": "王浩然",
+      "sex": "M",
+      "avatar": "02"
+    },
+    {
+      "no": "03",
+      "name": "赵思语",
+      "sex": "F",
+      "avatar": "03"
+    },
+    {
+      "no": "04",
+      "name": "高远",
+      "sex": "M",
+      "avatar": "04"
+    },
+    {
+      "no": "05",
+      "name": "季安宁",
+      "sex": "F",
+      "avatar": "05"
+    },
+    {
+      "no": "06",
+      "name": "李可",
+      "sex": "F",
+      "avatar": "06"
+    },
+    {
+      "no": "07",
+      "name": "林小满",
+      "sex": "F",
+      "avatar": "07"
+    },
+    {
+      "no": "08",
+      "name": "周洋",
+      "sex": "M",
+      "avatar": "08"
+    },
+    {
+      "no": "09",
+      "name": "许知夏",
+      "sex": "F",
+      "avatar": "09"
+    },
+    {
+      "no": "10",
+      "name": "白屿",
+      "sex": "M",
+      "avatar": "10"
+    },
+    {
+      "no": "11",
+      "name": "谢航",
+      "sex": "M",
+      "avatar": "11"
+    },
+    {
+      "no": "12",
+      "name": "何松",
+      "sex": "M",
+      "avatar": "12"
+    },
+    {
+      "no": "13",
+      "name": "陆鸣",
+      "sex": "M",
+      "avatar": "13"
+    },
+    {
+      "no": "14",
+      "name": "章远",
+      "sex": "M",
+      "avatar": "14"
+    },
+    {
+      "no": "15",
+      "name": "夏一",
+      "sex": "F",
+      "avatar": "15"
+    },
+    {
+      "no": "16",
+      "name": "陈宇",
+      "sex": "M",
+      "avatar": "16"
+    },
+    {
+      "no": "17",
+      "name": "沈悦",
+      "sex": "F",
+      "avatar": "17"
+    },
+    {
+      "no": "18",
+      "name": "吴航",
+      "sex": "M",
+      "avatar": "18"
+    },
+    {
+      "no": "19",
+      "name": "林杉",
+      "sex": "F",
+      "avatar": "19"
+    },
+    {
+      "no": "20",
+      "name": "顾宁",
+      "sex": "M",
+      "avatar": "20"
+    },
+    {
+      "no": "21",
+      "name": "周禾",
+      "sex": "F",
+      "avatar": "21"
+    },
+    {
+      "no": "22",
+      "name": "郑峰",
+      "sex": "M",
+      "avatar": "22"
+    },
+    {
+      "no": "23",
+      "name": "杨川",
+      "sex": "M",
+      "avatar": "23"
+    },
+    {
+      "no": "24",
+      "name": "叶舟",
+      "sex": "M",
+      "avatar": "24"
+    }
+  ],
+  "fixedTeams": [
+    {
+      "teamId": "A1",
+      "name": "羽过天晴",
+      "members": [
+        "07",
+        "16"
+      ]
+    },
+    {
+      "teamId": "A2",
+      "name": "全力扣杀",
+      "members": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "teamId": "A3",
+      "name": "风起羽行",
+      "members": [
+        "04",
+        "09"
+      ]
+    },
+    {
+      "teamId": "B1",
+      "name": "拍案叫绝",
+      "members": [
+        "08",
+        "05"
+      ]
+    },
+    {
+      "teamId": "B2",
+      "name": "拒绝内卷",
+      "members": [
+        "06",
+        "10"
+      ]
+    },
+    {
+      "teamId": "B3",
+      "name": "摸鱼高手",
+      "members": [
+        "11",
+        "12"
+      ]
+    },
+    {
+      "teamId": "C1",
+      "name": "球你别扣",
+      "members": [
+        "01",
+        "13"
+      ]
+    },
+    {
+      "teamId": "C2",
+      "name": "先声夺人",
+      "members": [
+        "14",
+        "15"
+      ]
+    },
+    {
+      "teamId": "C3",
+      "name": "早点下班",
+      "members": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "teamId": "D1",
+      "name": "发球随缘",
+      "members": [
+        "19",
+        "20"
+      ]
+    },
+    {
+      "teamId": "D2",
+      "name": "稳住能赢",
+      "members": [
+        "21",
+        "22"
+      ]
+    },
+    {
+      "teamId": "D3",
+      "name": "一拍即合",
+      "members": [
+        "23",
+        "24"
+      ]
+    }
+  ]
+}

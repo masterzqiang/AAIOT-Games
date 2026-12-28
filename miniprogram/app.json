@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/join/join",
+    "pages/reveal/reveal",
+    "pages/partner/partner",
+    "pages/profile/profile",
+    "pages/rename/rename",
+    "pages/teams/teams",
+    "pages/board/board",
+    "pages/full/full",
+    "pages/rules/rules",
+    "pages/events/events",
+    "pages/sandbox/sandbox"
+  ],
+  "subPackages": [
+    {
+      "root": "host",
+      "pages": [
+        "manage/manage",
+        "import/import",
+        "codes/codes",
+        "console/console",
+        "score/score",
+        "ranking/ranking",
+        "audit/audit"
+      ]
+    },
+    {
+      "root": "book",
+      "pages": [
+        "shelf/shelf",
+        "detail/detail"
+      ]
+    }
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F1F6FF",
+    "backgroundTextStyle": "dark",
+    "navigationBarTitleText": "好球搭档！"
+  },
+  "usingComponents": {
+    "nav-head": "/components/nav-head/nav-head",
+    "tab-dock": "/components/tab-dock/tab-dock",
+    "portrait": "/components/portrait/portrait",
+    "ui-state": "/components/ui-state/ui-state"
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

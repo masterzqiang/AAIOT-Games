@@ -1,0 +1,42 @@
+<view class="fullscreen">
+  <view class="nav"><nav-head dark caption="完整对战图" plain /></view>
+  <view class="toolbar row"><button bindtap="minus" aria-label="缩小">−</button><button bindtap="reset">适应屏幕</button><button bindtap="plus" aria-label="放大">＋</button>
+    <button wx:if="{{group>=0}}" class="jump" bindtap="mine">回到本队</button><button bindtap="refresh" aria-label="刷新"><image class="refresh" src="/assets/ui/refresh-white.svg"/></button>
+  </view>
+  <view wx:if="{{offline}}" class="warning">{{offline}} · {{time}}</view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="refresh"/>
+  <view class="map" id="map" bindtouchstart="start" catchtouchmove="move" bindtouchend="end" bindtouchcancel="end" bindtap="doubleTap">
+      <view wx:if="{{ready && v}}" class="paper" style="transform:translate3d({{x}}px,{{y}}px,0) scale({{scale}})">
+        <view class="banner between">
+          <view><view class="row logotype">AAIOT　/　羽毛球双打赛</view><view class="poster sport">好球搭档<text>！</text>全场对阵图</view></view>
+          <view class="shuttle"><view class="feathers"></view><view class="cork"></view></view>
+          <view class="stats row"><view><text>12</text>支队伍</view><view><text>16</text>场比赛</view><view><text>4</text>队晋级</view></view>
+        </view>
+        <view class="inner">
+          <view class="between block"><view class="sport"><text>01</text> 小组循环</view><view>每组 3 队，两两交手。每队打 2 场，各组第一晋级。</view></view>
+          <view class="pools between">
+            <view class="cell {{g.mine?'mine':''}}" wx:for="{{v.pools}}" wx:for-item="g" wx:key="group">
+              <view class="cell-top"><text>{{g.group}} 组{{g.mine?' · 我':''}}</text></view>
+              <button wx:for="{{g.matches}}" wx:key="id" class="row match" catchtap="inspect" data-id="{{item.id}}">
+                <text class="num">{{item.sides[0].id}}</text><text class="flex clamp {{item.sides[0].mine?'mark':''}}">{{item.sides[0].title}}</text><text class="num score">{{item.result}}</text>
+                <text class="flex clamp {{item.sides[1].mine?'mark':''}}">{{item.sides[1].title}}</text><text class="num">{{item.sides[1].id}}</text>
+              </button>
+            </view>
+          </view>
+          <view class="between block"><view class="sport"><text>02</text> 四强淘汰赛</view>
+            <view wx:if="{{v.placements.length}}"><text wx:for="{{v.placements}}" wx:key="teamId">　{{item.rank}} {{item.teamId}}</text></view>
+            <view wx:else>半决赛胜者争冠军，负者争季军。</view></view>
+          <champ-tree matches="{{v.knockouts}}" bind:select="tree" wide/>
+          <view class="between block"><view class="sport"><text>03</text> 现场抽奖</view><view>小组赛结束后，未晋级的队伍按队抽签，每队仅有一次机会。</view></view>
+          <view class="row prizes">
+            <view class="row flex"><text class="num">8</text>队<view class="flex">参加抽奖<text>各组第二名、第三名</text></view></view>
+            <text>＝</text><view class="row flex"><text class="num">3</text>队<view class="flex">幸运搭档奖<text>现场抽出 3 支队伍</text></view></view>
+            <text>＋</text><view class="row flex"><text class="num">5</text>队<view class="flex">安慰奖<text>其余 5 支队伍</text></view></view>
+          </view>
+          <view class="between foot">第四名不参加抽奖，直接领取安慰奖。共 6 队获得安慰奖，每位选手都有奖品。<text>AAIOT　///　羽毛球双打赛</text></view>
+        </view>
+      </view>
+  </view>
+  <view class="bottom">双指缩放　·　拖动全图　·　点比赛看成员与比分</view>
+  <match-info game="{{focus}}" admin="{{b.isOwner && !offline}}" bind:close="close" bind:score="score"/>
+</view>

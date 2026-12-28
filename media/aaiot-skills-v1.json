@@ -1,0 +1,113 @@
+{
+  "folder": "aaiot-skills-v1",
+  "files": [
+    {
+      "id": "skill-01",
+      "name": "专业不对口",
+      "file": "skill-01.mp4",
+      "duration": 8,
+      "tacticsAt": null,
+      "bytes": 1806709,
+      "sha256": "2a79700b39f8e14bcec4c08b98356d9964dd5e435e0963ceb86c03fd0775a2b9"
+    },
+    {
+      "id": "skill-02",
+      "name": "左右脑互搏",
+      "file": "skill-02.mp4",
+      "duration": 8,
+      "tacticsAt": null,
+      "bytes": 1851851,
+      "sha256": "c2d1a69327ed39401a0e304b1cbf1ee1c49dce1eeffbc4ed49d6046f395f6fd0"
+    },
+    {
+      "id": "skill-03",
+      "name": "尚方宝拍",
+      "file": "skill-03.mp4",
+      "duration": 8,
+      "tacticsAt": null,
+      "bytes": 1996004,
+      "sha256": "8609e76004d318dace3dd35c2fc9f3dd7fd78d9641d1a39c489dd5823372005c"
+    },
+    {
+      "id": "skill-04",
+      "name": "带薪摸鱼",
+      "file": "skill-04-tactics.mp4",
+      "duration": 16,
+      "tacticsAt": 8,
+      "bytes": 3467771,
+      "sha256": "7587b948a3bbed2c2ad754856003357f0df29ca9dd2f8a55c277173984083d70"
+    },
+    {
+      "id": "skill-05",
+      "name": "共同一作",
+      "file": "skill-05-tactics.mp4",
+      "duration": 16,
+      "tacticsAt": 8,
+      "bytes": 3253720,
+      "sha256": "d550c9c5f97f0c0f94234f729717d57b5f1f889fa15d3e3c4281a198cd230142"
+    },
+    {
+      "id": "skill-06",
+      "name": "工位焊死",
+      "file": "skill-06-tactics.mp4",
+      "duration": 16,
+      "tacticsAt": 8,
+      "bytes": 3158556,
+      "sha256": "1bc6470eac904e543371eceb42ae87bedbee8977bf3c5ed162c88f80bc8af295"
+    },
+    {
+      "id": "skill-07",
+      "name": "外卖到了",
+      "file": "skill-07.mp4",
+      "duration": 8,
+      "tacticsAt": null,
+      "bytes": 1575296,
+      "sha256": "4235bf5583adfc6b64498420a1aa755dd3656604f5b00cc5dd74f708b0bd572e"
+    },
+    {
+      "id": "skill-08",
+      "name": "导师来电",
+      "file": "skill-08.mp4",
+      "duration": 8,
+      "tacticsAt": null,
+      "bytes": 1991786,
+      "sha256": "d9bd52658c91bcb9d5a3d88e15bdec85ba9b5643fa14230e35ee8c8d83fdaefe"
+    },
+    {
+      "id": "skill-09",
+      "name": "现场答辩",
+      "file": "skill-09.mp4",
+      "duration": 8,
+      "tacticsAt": null,
+      "bytes": 2383744,
+      "sha256": "f6f1d3fd41779f8046d2391283f41bdfb06550e7e71d499b25dadb4967e9f76f"
+    },
+    {
+      "id": "skill-10",
+      "name": "食堂掌勺",
+      "file": "skill-10.mp4",
+      "duration": 8,
+      "tacticsAt": null,
+      "bytes": 1738681,
+      "sha256": "a82eb84de07392535eef7643c10af3f6b7652f44f2b877cfd2d3f452257555d7"
+    },
+    {
+      "id": "skill-11",
+      "name": "定向投稿",
+      "file": "skill-11-tactics.mp4",
+      "duration": 16,
+      "tacticsAt": 8,
+      "bytes": 3305767,
+      "sha256": "e9d607d3196f66ab09970930d1c7a9c77cb568f139a57736483b61557e3380d6"
+    },
+    {
+      "id": "skill-12",
+      "name": "霸王龙返祖",
+      "file": "skill-12.mp4",
+      "duration": 8,
+      "tacticsAt": null,
+      "bytes": 2218172,
+      "sha256": "58be8b4a7933574f9d18e5821c324026b7ef4c73773e68a7450d48e1b8413471"
+    }
+  ]
+}

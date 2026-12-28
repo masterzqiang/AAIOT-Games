@@ -1,0 +1,39 @@
+{
+  "name": "aaiot-good-partner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AAIOT 好球搭档！原生微信小程序",
+  "engines": {
+    "node": ">=24.8.0"
+  },
+  "scripts": {
+    "preview:videos": "node scripts/skill-videos.mjs",
+    "check:videos": "node scripts/skill-videos.mjs --check",
+    "test:wechat-videos": "node scripts/wechat/wechat-videos.mjs",
+    "prepare:assets": "node scripts/assets.mjs && node scripts/icons.mjs",
+    "build": "node scripts/build.mjs",
+    "build:cloud": "node scripts/build.mjs --cloud",
+    "build:baota": "node scripts/build.mjs --selfhost",
+    "verify:baota": "npm run build:baota && npm run typecheck && node scripts/check.mjs --selfhost && node --test tests/*.test.mjs tests/baota.integration.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "verify:engine": "node scripts/verify-engine.mjs",
+    "test": "npm run build && npm run typecheck && npm run verify:engine && node --test tests/*.test.mjs",
+    "check:package": "node scripts/check.mjs",
+    "check:native": "node scripts/native-compile.mjs",
+    "check:sdk": "node scripts/sdk-probe.cjs",
+    "verify": "npm test && npm run build:cloud && npm run check:package && npm run build:baota && node scripts/check.mjs --selfhost && node --test tests/baota.integration.mjs",
+    "test:wechat": "node scripts/wechat/wechat.mjs",
+    "start:server": "node .build/baota/server.cjs",
+    "check:source": "node scripts/check-source.mjs",
+    "index:videos": "node scripts/index-videos.mjs",
+    "demo": "npm run build && node examples/practice.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "esbuild": "^0.25.10",
+    "js-sha256": "0.11.1",
+    "miniprogram-api-typings": "^5.0.0",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}

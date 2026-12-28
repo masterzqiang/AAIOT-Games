@@ -1,0 +1,90 @@
+.demo-load {
+  font-size: 25rpx;
+}
+.paste,
+.edit-list {
+  border: 1px solid #d9e3f6;
+  padding: 8rpx 25rpx;
+}
+.paste textarea {
+  height: 360rpx;
+  width: 100%;
+  padding: 18rpx 0;
+  line-height: 1.8;
+  font-size: 30rpx;
+}
+.list-head {
+  font-size: 24rpx;
+}
+.list-head button,
+.err button {
+  min-height: 44px;
+  color: #2352ff;
+  font-weight: 700;
+}
+.rows {
+  height: 460rpx;
+}
+.entry {
+  border-top: 1px solid #e8edf6;
+}
+.entry .row {
+  min-height: 44px;
+  gap: 15rpx;
+}
+.entry .num {
+  width: 63rpx;
+  text-align: center;
+}
+.entry input {
+  height: 44px;
+  font-size: 29rpx;
+  font-weight: 650;
+}
+.sex {
+  width: 124rpx;
+  line-height: 44px;
+  text-align: center;
+}
+.remove {
+  font-size: 38rpx;
+  min-width: 44px;
+  min-height: 44px;
+  color: #c93833;
+}
+.bad {
+  background: #fff7ee;
+}
+.err {
+  color: #b83412;
+  font-size: 24rpx;
+  padding: 0 10rpx 12rpx;
+  word-break: break-all;
+}
+.summary {
+  padding: 24rpx 30rpx;
+}
+.summary.positive {
+  background: #dcf4ff;
+  color: #102154;
+}
+@media (min-aspect-ratio: 1/2) {
+  .import .heading {
+    padding: 12rpx 0 37rpx;
+  }
+  .import .rows {
+    height: 360rpx;
+  }
+  .paste textarea {
+    height: 290rpx;
+  }
+  .import .mt {
+    margin-top: 18rpx;
+  }
+  .import .action {
+    margin-top: 26rpx;
+  }
+  .summary {
+    padding: 17rpx 24rpx;
+  }
+}

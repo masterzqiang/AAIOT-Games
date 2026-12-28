@@ -1,0 +1,300 @@
+.tree {
+  --bg: #f0f5ff;
+  --path: #2352ff;
+  --stroke: 3rpx;
+  background: var(--bg);
+  padding: 19rpx 14rpx 16rpx;
+  border-radius: 29rpx;
+  color: #102154;
+  text-align: center;
+}
+.tree-top {
+  padding: 0 19rpx 14rpx;
+  color: #536387;
+  font-weight: 700;
+  font-size: 25rpx;
+}
+.diagram {
+  height: 213rpx;
+  position: relative;
+}
+.wing,
+.medals,
+.links {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.wing {
+  width: 24%;
+  z-index: 2;
+}
+.side-0 {
+  left: 0;
+}
+.side-1 {
+  right: 0;
+}
+.seed {
+  flex-direction: column;
+  border: 1px solid #c9d8ef;
+  background: white;
+  height: 43%;
+  border-radius: 15rpx;
+  font-weight: 700;
+  font-size: 25rpx;
+  padding: 0 3rpx;
+  line-height: 1.18;
+}
+.seed.mine {
+  background: #fff5bc;
+  border-color: #ffdc19;
+}
+.seed-row {
+  gap: 10rpx;
+  font-size: 25rpx;
+}
+.seed-row .num {
+  color: #2352ff;
+}
+.seed-score {
+  font-weight: 800;
+}
+.seed-score.win {
+  color: #007d6d;
+}
+.seed-title {
+  font-size: 22rpx;
+}
+.medals {
+  left: 36%;
+  width: 28%;
+  z-index: 2;
+}
+.medal {
+  height: 46%;
+  color: #2352ff;
+  background: white;
+  border-radius: 18rpx;
+  font-weight: 800;
+  border: 1px solid #bdd0ed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+  align-items: stretch;
+}
+.cup {
+  font-size: 30rpx;
+  gap: 10rpx;
+}
+.cup image {
+  width: 32rpx;
+  height: 32rpx;
+}
+.medal.final {
+  color: white;
+  background: #2352ff;
+  border-color: #2352ff;
+}
+.duel {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 5rpx;
+}
+.duel-side {
+  font-size: 21rpx;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.duel-side + .duel-side {
+  border-left: 1px solid #b4c9ff;
+  padding-left: 6rpx;
+}
+.points {
+  padding-left: 4rpx;
+}
+.active-side {
+  color: #102154;
+  background: #ffdf35;
+  border-radius: 6rpx;
+}
+.links {
+  width: 12%;
+  left: 24%;
+  z-index: 1;
+  color: var(--path);
+  pointer-events: none;
+}
+.links-1 {
+  right: 24%;
+  left: auto;
+  transform: scaleX(-1);
+}
+.links-1 text {
+  transform: scaleX(-1);
+}
+.links view {
+  position: absolute;
+}
+.fork {
+  width: 34%;
+  left: -1%;
+  top: 21%;
+  height: 58%;
+  border: var(--stroke) solid var(--path);
+  border-left: 0;
+  border-radius: 0 5rpx 5rpx 0;
+}
+.spur {
+  width: 23%;
+  height: var(--stroke);
+  background: var(--path);
+  left: 32%;
+  top: calc(50% - 1rpx);
+}
+.winner-line,
+.loser-line {
+  width: 46%;
+  left: 54%;
+  height: 28%;
+  border-left: var(--stroke) solid var(--path);
+  top: 22.5%;
+  border-top: var(--stroke) solid var(--path);
+  border-top-left-radius: 6rpx;
+}
+.loser-line {
+  color: #536387;
+  top: 50%;
+  border: none;
+  border-left: var(--stroke) dashed #536387;
+  border-bottom: var(--stroke) dashed #536387;
+  border-radius: 0 0 0 6rpx;
+}
+.arrow-tip {
+  right: -2rpx;
+  top: -8rpx;
+  border-left: 10rpx solid currentColor;
+  border-top: 6rpx solid transparent;
+  border-bottom: 6rpx solid transparent;
+}
+.loser-line .arrow-tip {
+  top: auto;
+  bottom: -7rpx;
+}
+.vs {
+  left: 32%;
+  top: 50%;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 100%;
+  background: #2352ff;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 16rpx;
+  letter-spacing: -1rpx;
+  font-weight: 900;
+  font-style: italic;
+}
+.links-1 .vs {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+.tree-note {
+  font-size: 24rpx;
+  color: #536387;
+  margin-top: 12rpx;
+}
+.wide {
+  padding: 18px 24px 16px;
+  border-radius: 14px;
+  --stroke: 3px;
+}
+.wide .tree-top {
+  font-size: 19px;
+  color: #2352ff;
+  padding: 0 82px 10px;
+}
+.wide .diagram {
+  height: 162px;
+}
+.wide .seed {
+  border-radius: 10px;
+  font-size: 23px;
+  flex-direction: row;
+  gap: 10px;
+}
+.wide .seed-row {
+  font-size: 21px;
+  gap: 8px;
+}
+.wide .seed-title {
+  font-size: 18px;
+  max-width: 157px;
+}
+.wide .medal {
+  border-radius: 14px;
+}
+.wide .cup {
+  font-size: 25px;
+  gap: 12px;
+}
+.wide .cup image {
+  width: 27px;
+  height: 27px;
+}
+.wide .caption {
+  font-size: 15px;
+  margin-top: 4px;
+}
+.wide .vs {
+  width: 41px;
+  height: 41px;
+  font-size: 17px;
+}
+.wide .tree-note {
+  font-size: 15px;
+  margin-top: 12px;
+}
+.wide .duel {
+  margin-top: 4px;
+}
+.wide .duel-side {
+  font-size: 15px;
+  max-width: 50%;
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+}
+.wide .duel-name {
+  font-size: 13px;
+  max-width: 78px;
+  line-height: 1.1;
+}
+.wide .winner-line text,
+.wide .loser-line text {
+  position: absolute;
+  font-size: 15px;
+  right: 15px;
+  top: -30px;
+  font-weight: 700;
+}
+.wide .loser-line text {
+  top: auto;
+  bottom: 4px;
+}
+.wide .arrow-tip {
+  top: -7px;
+  right: -2px;
+  border-left-width: 10px;
+  border-top-width: 6px;
+  border-bottom-width: 6px;
+}
+.wide .loser-line .arrow-tip {
+  top: auto;
+  bottom: -7px;
+}

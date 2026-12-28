@@ -1,0 +1,30 @@
+<view class="page">
+  <nav-head />
+  <view class="heading"><view class="title">给我们起个名</view></view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="load" />
+  <block wx:if="{{p}}">
+    <view class="ticket team-card">
+      <view class="perfs"></view>
+      <view class="row">
+        <view wx:for="{{members}}" wx:key="no" class="player flex tc">
+          <view class="photo"><portrait avatar="{{item.avatar}}" /></view>
+          <view class="clamp">{{item.name}}</view>
+        </view>
+        <view class="symbol yellow">×</view>
+      </view>
+      <view class="tc yellow"><text class="num">{{p.team.teamId}}</text></view>
+    </view>
+    <view class="between mt-lg"><view class="h3">队名</view><text class="small {{count>8?'coral':'muted'}}">{{count}} / 8 个字</text></view>
+    <view class="field mt">
+      <input value="{{name}}" maxlength="128" disabled="{{locked||saving}}" placeholder="写下你们的队名" bindinput="input" bindconfirm="save" />
+      <image class="icon" src="/assets/ui/edit.svg"/>
+    </view>
+    <view wx:if="{{conflict}}" class="alert mt">搭档刚改为「{{conflict}}」。已保留你的输入，请核对后再确认。
+      <button class="nav-link" bindtap="load">采用搭档的队名</button></view>
+    <view wx:if="{{notice}}" class="alert mt">{{notice}}</view>
+    <view class="muted mt-lg note">{{locked?'比赛已经开始，队名已锁定。':'两个人都能修改，直到组织者锁定队名。'}}</view>
+    <view class="muted mt-sm note" wx:if="{{!locked}}">还没想好的话，先用 {{p.team.teamId}} 队。</view>
+    <button wx:if="{{!locked}}" class="action" bindtap="save" loading="{{saving}}" disabled="{{saving}}">{{conflict?'确认用我的队名':'确认队名'}}</button>
+    <button class="nav-link mt" bindtap="back">{{locked?'返回搭档默契卡':'再和搭档商量一下'}}</button>
+  </block>
+</view>

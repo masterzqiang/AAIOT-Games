@@ -1,0 +1,29 @@
+<view class="page">
+  <nav-head />
+  <view class="heading"><view class="title">我的赛事</view>
+    <button class="secondary" bindtap="go" data-to="join" disabled="{{saving}}">加入赛事</button>
+  </view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="load" />
+  <block wx:if="{{!loading && !error}}">
+    <view class="panel inset" wx:if="{{events.length}}">
+      <button class="row event gap" wx:for="{{events}}" wx:key="eventId" bindtap="select" data-i="{{index}}">
+        <view class="pill {{item.owner?'solid':''}}">{{item.owner?'组织者':'选手'}}</view><view class="flex h3 clamp">{{item.title}}</view>
+        <text wx:if="{{item.eventId===active}}" class="small green">当前</text>
+        <image class="icon" src="/assets/ui/next-ink.svg"/>
+      </button>
+    </view>
+    <view wx:elif="{{!canCreate}}" class="panel inset tc"><view class="h3">还没有加入赛事</view><view class="muted mt-sm">点击「加入赛事」，输入组织者私发的 6 位邀请码。</view></view>
+    <block wx:if="{{canCreate}}">
+      <view class="section mt-lg">创建赛事</view>
+      <view class="panel inset mt">
+        <view class="h3 mb">赛事名称</view><view class="field"><input value="{{title}}" placeholder="填写活动名" maxlength="56" bindinput="input" /></view>
+        <view class="between mt-lg"><text class="h3">比赛日期</text><text class="small muted" wx:if="{{!date}}">选填</text><button class="nav-link" wx:else bindtap="clearDate">清除</button></view>
+        <picker mode="date" value="{{date||today}}" start="{{today}}" bindchange="date">
+          <view class="field between mt-sm"><text class="{{date?'':'muted'}}">{{date||'不显示倒计时'}}</text><image class="icon" src="/assets/ui/next-ink.svg"/></view>
+        </picker>
+      </view>
+      <view wx:if="{{notice}}" class="alert mt">{{notice}}</view>
+      <button class="action mt-lg" disabled="{{saving}}" loading="{{saving}}" bindtap="create">创建并导入名单<view class="circle-icon"><image src="/assets/ui/arrow-white.svg"/></view></button>
+    </block>
+  </block>
+</view>

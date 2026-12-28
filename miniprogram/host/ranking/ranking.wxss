@@ -1,0 +1,62 @@
+.order .num {
+  font-size: 50rpx;
+}
+.candidate {
+  width: 100%;
+  min-height: 104rpx;
+  text-align: left;
+  font-size: 30rpx;
+}
+.candidate + .candidate,
+.pool + .pool {
+  border-top: 1px solid #d9e3f6;
+}
+.candidate .num {
+  font-size: 37rpx;
+}
+.table-head text {
+  flex: 1;
+  text-align: center;
+  font-size: 25rpx;
+  color: #536387;
+}
+.pool {
+  min-height: 106rpx;
+}
+.pool .num,
+.table-head text:first-child {
+  text-align: center;
+  width: 90rpx;
+  flex: none;
+}
+.pool .num {
+  font-size: 40rpx;
+  color: #2352ff;
+}
+.pool .flex:nth-child(2) {
+  color: #2352ff;
+}
+.pool .small {
+  font-size: 22rpx;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+.entry {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  gap: 14rpx;
+  padding: 18rpx 22rpx;
+  min-height: 95rpx;
+  border-radius: 20rpx;
+}
+.entry .num {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+.segment button + button {
+  flex: 1.6;
+}

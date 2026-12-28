@@ -1,0 +1,80 @@
+import type { Call, Response } from '../shared/types'
+
+const origin = '__ORIGIN__'
+const base = origin + '/aaiot/v1/'
+export const initialEvent = ''
+export const storageKey = 'aaiot:server:' + origin
+type Login = { token: string; accountId: string; until: number }
+type Raw = { status: number; data: Record<string, unknown> }
+let current: Login | undefined
+let loggingIn: Promise<Login> | undefined
+
+export function start() {
+  // Only the developer tools need the organizer's pseudonymous ID for initial setup.
+  current = undefined
+}
+export function organizerId() {
+  if (wx.getDeviceInfo().platform !== 'devtools' || !current || current.until <= Date.now()) return ''
+  return current.accountId
+}
+function post(path: 'login' | 'event', payload: object, token?: string): Promise<Raw> {
+  return new Promise((resolve, reject) => {
+    wx.request({
+      url: base + path,
+      method: 'POST',
+      data: payload as Record<string, unknown>,
+      header: { 'content-type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+      timeout: 18000,
+      success(r) {
+        if (!r.data || typeof r.data !== 'object' || Array.isArray(r.data)) {
+          reject(new Error('INVALID_RESPONSE'))
+          return
+        }
+        resolve({ status: r.statusCode, data: r.data as Record<string, unknown> })
+      },
+      fail: () => reject(new Error('NETWORK')),
+    })
+  })
+}
+async function login(): Promise<Login> {
+  const code = await new Promise<string>((resolve, reject) => {
+    wx.login({
+      timeout: 8000,
+      success: r => r.code ? resolve(r.code) : reject(new Error('LOGIN_FAILED')),
+      fail: () => reject(new Error('LOGIN_FAILED')),
+    })
+  })
+  const { status, data } = await post('login', { code })
+  const { token, accountId, expiresIn } = data
+  if (status !== 200 || data.ok !== true || typeof token !== 'string' || !/^[a-zA-Z0-9_-]{43}$/.test(token) ||
+      typeof accountId !== 'string' || !/^[a-f0-9]{64}$/.test(accountId) ||
+      typeof expiresIn !== 'number' || expiresIn < 60 || expiresIn > 7200)
+    throw new Error('LOGIN_FAILED')
+  current = { token, accountId, until: Date.now() + (expiresIn - 30) * 1000 }
+  return current
+}
+function session() {
+  if (current && current.until > Date.now()) return Promise.resolve(current)
+  if (!loggingIn) loggingIn = login().finally(() => { loggingIn = undefined })
+  return loggingIn
+}
+export async function send(call: Call): Promise<Response> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const user = await session().catch(() => null)
+    if (!user) return { ok: false, code: 'UNAVAILABLE', message: '微信登录未完成，请检查网络或联系组织者后刷新' }
+    const { status, data } = await post('event', call, user.token)
+    // A session error is returned before dispatch. Re-login once for a query.
+    // Never replay a write, including when a response was lost after code issuance.
+    if (status === 401 && data.code === 'SESSION_EXPIRED') {
+      if (current === user) current = undefined
+      if (!call.requestId && attempt === 0) continue
+      return { ok: false, code: 'UNAVAILABLE', message: '登录已过期，请刷新核对后重试' }
+    }
+    if (data.ok === false && typeof data.code === 'string' && typeof data.message === 'string')
+      return data as unknown as Response
+    if (status === 200 && data.ok === true && typeof data.revision === 'number' && 'data' in data)
+      return data as unknown as Response
+    throw new Error('INVALID_RESPONSE')
+  }
+  throw new Error('SESSION_EXPIRED')
+}

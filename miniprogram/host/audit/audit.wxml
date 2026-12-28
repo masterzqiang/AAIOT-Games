@@ -1,0 +1,25 @@
+<view class="page">
+  <nav-head />
+  <view class="heading"><view class="title">操作记录</view><button class="nav-link" bindtap="load">刷新</button></view>
+  <ui-state error="{{error}}" loading="{{loading}}" bind:again="load"/>
+  <block wx:if="{{!loading && !error}}">
+    <view class="segment mb">
+      <button bindtap="filter" data-filter="all" class="{{!corrections?'selected':''}}">全部操作</button>
+      <button bindtap="filter" data-filter="corrections" class="{{corrections?'selected':''}}">本页更正</button>
+    </view>
+    <view class="panel records">
+      <block wx:for="{{rows}}" wx:key="revision">
+        <view wx:if="{{!corrections||item.action==='correctResult'}}" class="record">
+          <view class="between"><view class="row bold gap"><text class="pill {{item.action==='correctResult'?'gold':''}}">{{actions[item.action]}}</text>{{item.target}}</view><text class="small muted">{{item.time}} · v{{item.revision}}</text></view>
+          <view class="mt-sm">{{item.summary}}</view>
+          <view wx:if="{{item.reason}}" class="muted small mt-sm">原因　{{item.reason}}</view>
+        </view>
+      </block>
+    </view>
+    <view class="between mt">
+      <button class="ghost" disabled="{{page===last}}" bindtap="change" data-delta="1">更新一页</button>
+      <text class="small">{{last-page+1}} / {{last+1}}</text>
+      <button class="ghost" disabled="{{page===0}}" bindtap="change" data-delta="-1">更早一页</button>
+    </view>
+  </block>
+</view>

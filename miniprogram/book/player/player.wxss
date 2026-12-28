@@ -1,0 +1,182 @@
+:host { display: block; }
+.reel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 22rpx 17rpx 19rpx;
+  color: #10224a;
+}
+.mount { transform: rotate(3.2deg) translateY(1%); filter: drop-shadow(3rpx 8rpx 8rpx #50311431); }
+.film-sheet { transform: rotate(-1.1deg); filter: drop-shadow(2rpx 8rpx 6rpx #51391e38); }
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 2% 1%;
+  pointer-events: none;
+  background: linear-gradient(transparent calc(100% - 1px), #7d9ebf3d 0) 0 0/100% 49rpx;
+  transform: rotate(-1.1deg);
+}
+.reel .washi { width: 32%; height: 7%; left: 35%; top: -3.2%; transform: rotate(-5deg); }
+.film-heading, .transport, .chapters, .quote-line, .footnote, .recover, .extra-notes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+.film-heading { margin: 0 19rpx 0 18rpx; height: 104rpx; gap: 18rpx; }
+.film-number { font-size: 63rpx; transform: rotate(-7deg) translateY(6rpx); }
+.reel .film-heading .film-name { font-size: 78rpx; }
+.reel .film-heading .long-name { font-size: 67rpx; }
+.film-name .marker { animation: underline .27s ease-out backwards; }
+.return-card {
+  margin-left: auto;
+  display: flex;
+  gap: 9rpx;
+  align-items: center;
+  height: max(82rpx,42px);
+  color: #143aa6;
+  font-size: 33rpx;
+  white-space: nowrap;
+  transform: rotate(2deg);
+}
+.back-glyph { width: 39rpx; height: 32rpx; transform: scaleX(-1); }
+.print {
+  width: 100%;
+  flex: none;
+  padding: 8rpx;
+  border: 1px solid #d8d0bd;
+  background: #fff;
+  box-shadow: 1rpx 5rpx 10rpx #44341729;
+  z-index: 2;
+}
+.screen {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  background: #0e2047;
+}
+.projector, .still, .missing { position: absolute; inset: 0; width: 100%; height: 100%; }
+.prop-pic { position: relative; width: 82%; margin: 0 auto; height: 100%; }
+.transport { width: 100%; padding: 0 3rpx; min-height: 84rpx; }
+.toggle, .enlarge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(82rpx,42px);
+  height: max(82rpx,42px);
+}
+.round {
+  background: #123dbb;
+  border-radius: 49% 55% 46% 53% / 50% 49% 52% 48%;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3rpx 1rpx #1a327233;
+}
+.round-glyph { width: 34rpx; height: 34rpx; filter: brightness(0) invert(1); }
+.pause { width: 20rpx; height: 25rpx; border-left: 7rpx solid white; border-right: 7rpx solid white; }
+.spinner {
+  width: 31rpx; height: 31rpx; border-radius: 50%;
+  border: 4rpx solid #ffffff59; border-top-color: #fff; animation: winding 1s linear infinite;
+}
+@keyframes winding { to { transform: rotate(360deg); } }
+.scrubber { flex: 1; margin: 0 21rpx 0 11rpx; min-width: 0; }
+.clock, .at {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: max(23rpx,11px);
+  color: #344871;
+  white-space: nowrap;
+  -webkit-text-stroke: 0;
+}
+.expand-glyph { width: 40rpx; height: 40rpx; filter: brightness(0) saturate(100%) invert(20%) sepia(87%) saturate(2210%) hue-rotate(216deg); }
+.chapters, .footnote, .quote-line, .recover { justify-content: center; }
+.segment-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  min-height: max(84rpx,42px);
+  font-size: 38rpx;
+  color: #385993;
+}
+.chosen { color: #0b1d46; }
+.chapter-title { position: relative; transform: rotate(-2deg); }
+.chapter-title .marker { height: 44%; animation: underline .2s ease-out; }
+.chosen .at { color: #0f349e; }
+.between-arrow { width: 43rpx; height: 26rpx; }
+.footnote {
+  gap: 14rpx;
+  font-weight: 500;
+  font-size: max(28rpx,13px);
+  min-height: 78rpx;
+}
+.spark { width: 41rpx; height: 41rpx; transform: rotate(-13deg); }
+.see-map, .retry { color: #113bad; margin-left: 23rpx; font-size: 33rpx; height: max(82rpx,42px); }
+.see-map { display: flex; align-items: center; position: relative; transform: rotate(-3deg); }
+.map-line { position: absolute; height: 15rpx; width: 96%; left: 4%; top: 68%; }
+.quote-line { min-height: 80rpx; color: #113bad; font-size: 36rpx; transform: rotate(-2deg); }
+.one-cue { padding: 6rpx 20rpx; }
+.recover { min-height: 84rpx; font-size: 28rpx; }
+.retry { display: flex; align-items: center; gap: 8rpx; }
+.retry-glyph { height: 32rpx; width: 32rpx; }
+.extra-notes { flex-wrap: wrap; justify-content: center; gap: 3rpx 18rpx; font-size: 26rpx; }
+@media (min-aspect-ratio: 1/2) {
+  .reel { padding: 16rpx 17rpx 10rpx; }
+  .film-heading { height: 90rpx; }
+  .reel .film-heading .film-name { font-size: 68rpx; }
+  .reel .film-heading .long-name { font-size: 64rpx; }
+  .film-number { font-size: 57rpx; }
+  .extra-notes { display: none; }
+  .segment-btn { font-size: 35rpx; }
+}
+/* 横屏共用原来的画面和播放控制条，字幕与边线始终完整。 */
+.landscape {
+  --view-width: min(calc(100vh - 100px), calc(177.7778vw - 94px));
+  position: fixed;
+  inset: auto;
+  left: 50vw;
+  top: 50vh;
+  width: 100vh;
+  height: 100vw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  z-index: 100;
+  background: #09152d;
+  padding: 0 22px 0 74px;
+  align-items: center;
+  justify-content: center;
+}
+.landscape .film-sheet, .landscape .mount, .landscape .washi, .landscape .film-heading,
+.landscape::after, .landscape .footnote, .landscape .chapters, .landscape .quote-line,
+.landscape .extra-notes { display: none; }
+.landscape .print { width: var(--view-width); border: none; padding: 0; background: transparent; }
+.landscape .transport, .map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--view-width);
+  min-height: 46px;
+  height: 46px;
+  color: #f3f5ff;
+  font-size: 14px;
+}
+.landscape .clock { color: #fff; font-size: 13px; }
+.landscape .round { width: 32px; height: 32px; }
+.landscape .toggle { width: 44px; height: 44px; }
+.landscape .enlarge, .collapse {
+  margin-left: 14px;
+  min-width: 48px;
+  height: 44px;
+  color: #ffe568;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

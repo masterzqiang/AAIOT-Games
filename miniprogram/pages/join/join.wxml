@@ -1,0 +1,32 @@
+<view class="page join">
+  <nav-head />
+  <view class="heading"><view class="title">加入赛事</view></view>
+  <block wx:if="{{preview}}">
+    <view class="h2">核对参赛信息</view>
+    <view class="pass panel row">
+      <view class="blank"><text class="num">{{preview.no}}</text><text>号</text></view>
+      <view class="flex">
+        <view class="h2">{{preview.name}}</view>
+        <view class="muted mt-sm">{{preview.title}}</view>
+      </view>
+    </view>
+    <view class="muted tc">确认后，参赛证将绑定到当前微信。</view>
+    <button class="action mt-lg" bindtap="claim" loading="{{saving}}" disabled="{{saving}}">确认是我<view class="circle-icon"><image src="/assets/ui/check-white.svg"/></view></button>
+    <button class="nav-link mt-sm" bindtap="reset" disabled="{{saving}}">重新输入邀请码</button>
+  </block>
+  <ui-state wx:elif="{{saving}}" loading />
+  <block wx:else>
+    <view class="h2">输入 6 位邀请码</view>
+    <view class="muted mt-sm">请使用组织者私发给你的邀请码，可直接粘贴。</view>
+    <view class="pin row" bindtap="focus">
+      <view wx:for="{{digits}}" wx:key="*this" class="digit center {{focusCode && code.length===index?'current':''}}"><view wx:if="{{code.length>index}}" class="dot"></view></view>
+      <input aria-label="六位数字邀请码" class="pin-input" type="number" password maxlength="6" disabled="{{checking}}" focus="{{focusCode}}" value="{{code}}" bindinput="codeInput" bindfocus="focus" bindblur="blur" confirm-type="done" bindconfirm="resolveCode" />
+    </view>
+    <block wx:if="{{notice}}">
+      <view class="alert mt tc">{{notice}}</view>
+      <button class="nav-link mt-sm" bindtap="mine">我的赛事</button>
+    </block>
+    <view wx:elif="{{checking}}" class="blue tc mt">正在核对邀请码…</view>
+    <view wx:else class="muted tc small mt">输满 6 位后自动验证</view>
+  </block>
+</view>

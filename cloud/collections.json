@@ -1,0 +1,21 @@
+{
+  "collections": [
+    "events",
+    "rosters",
+    "bindings",
+    "admissions",
+    "inviteCodes",
+    "preferences",
+    "commands",
+    "accounts",
+    "limits",
+    "audit"
+  ],
+  "permissionsFile": "database.rules.json",
+  "functionName": "event",
+  "requiredEnvironment": [
+    "EVENT_SECRET",
+    "EVENT_ADMINS",
+    "ALLOWED_APPID"
+  ]
+}

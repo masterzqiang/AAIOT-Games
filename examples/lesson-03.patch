@@ -1,0 +1,122 @@
+diff --git a/miniprogram/host/import/import.ts b/miniprogram/host/import/import.ts
+--- a/miniprogram/host/import/import.ts
++++ b/miniprogram/host/import/import.ts
+@@ -5,13 +5,20 @@
+ /* demo:start */
+ import { practice } from '../../services/runtime'
+ /* demo:end */
++function withSummary(r: RosterPreview) {
++  const summary = r.valid
++    ? `混双 ${r.mixed} 队 · 男双 ${r.malePairs} 队 · 女双 ${r.femalePairs} 队`
++    : ''
++  return { ...r, summary }
++}
++
+ Page({
+   data: {
+     loading: true,
+     error: '',
+     notice: '',
+     raw: '',
+-    preview: previewRoster([]),
++    preview: withSummary(previewRoster([])),
+     version: 0,
+     edit: false,
+     saving: false,
+@@ -29,7 +36,7 @@
+         return
+       }
+       this.setData({
+-        preview: h.roster,
++        preview: withSummary(h.roster),
+         version: h.rosterVersion,
+         loading: false,
+         error: '',
+@@ -45,7 +52,7 @@
+     preview.rows.forEach((r, i) => {
+       r.name = rows[i].name
+     })
+-    this.setData({ preview, notice: '', dirty: true })
++    this.setData({ preview: withSummary(preview), notice: '', dirty: true })
+   },
+   paste(e: Input) {
+     this.setData({ raw: e.detail.value })
+@@ -60,7 +67,7 @@
+   /* demo:end */
+   async repaste() {
+     if (this.data.dirty && !(await confirm('重新粘贴？', '未保存的逐行编辑将被放弃。', '重贴'))) return
+-    this.setData({ raw: '', edit: false, notice: '', preview: previewRoster([]) })
++    this.setData({ raw: '', edit: false, notice: '', preview: withSummary(previewRoster([])) })
+   },
+   edit() {
+     this.setData({ edit: true })
+@@ -104,7 +111,7 @@
+     try {
+       const pre = await api<RosterPreview>('previewRoster', { rows })
+       if (pre.valid !== preview.valid) {
+-        this.setData({ preview: pre, notice: '校验结果已变化，请重新核对', edit: true, saving: false })
++        this.setData({ preview: withSummary(pre), notice: '校验结果已变化，请重新核对', edit: true, saving: false })
+         return
+       }
+       await api('saveRoster', { rows, rosterVersion: version })
+diff --git a/miniprogram/host/import/import.wxml b/miniprogram/host/import/import.wxml
+--- a/miniprogram/host/import/import.wxml
++++ b/miniprogram/host/import/import.wxml
+@@ -31,7 +31,8 @@
+     </view>
+     <view class="summary mt {{preview.valid?'positive':preview.count?'alert':'hint'}}">
+       <view class="h3">识别到 {{preview.count}} 人{{preview.issues?'，'+preview.issues+' 行待修正':preview.count?'，无重名':''}}</view>
+-      <view class="mt-sm">{{preview.males}} 男　·　{{preview.females}} 女　/　最多可组 {{preview.mixed}} 支混双</view>
++      <view class="mt-sm">{{preview.males}} 男 · {{preview.females}} 女</view>
++      <view wx:if="{{preview.summary}}" class="small mt-sm">{{preview.summary}}</view>
+       <view wx:if="{{!preview.valid && preview.count}}" class="small">请核对至 24 人，当前只能保存草稿。</view>
+     </view>
+     <view wx:if="{{notice}}" class="alert mt">{{notice}}</view>
+diff --git a/tests/import-summary.test.mjs b/tests/import-summary.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/import-summary.test.mjs
+@@ -0,0 +1,43 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { input, loadPage, tap } from './page-harness.mjs'
++import { environment } from './fixture.mjs'
++
++function roster(males) {
++  return Array.from({ length: 24 }, (_, i) =>
++    '选手' + (i + 1) + '\t' + (i < males ? '男' : '女')
++  ).join('\n')
++}
++
++test('编辑后更新队数，重名或人数不够时隐藏', async () => {
++  const { page } = await loadPage('host/import/import')
++  const summary = () => page.data.preview.summary
++
++  page.paste(input(roster(14)))
++  assert.equal(summary(), '混双 10 队 · 男双 2 队 · 女双 0 队')
++  page.sex(input('1', 0))
++  page.sex(input('1', 1))
++  assert.equal(summary(), '混双 12 队 · 男双 0 队 · 女双 0 队')
++
++  page.editName(input('选手2', 0))
++  assert.equal(summary(), '')
++  page.editName(input('选手1', 0))
++  assert.equal(summary(), '混双 12 队 · 男双 0 队 · 女双 0 队')
++  page.remove(tap(0))
++  assert.equal(summary(), '')
++})
++
++test('保存后重新打开，女双队数也能直接看到', async () => {
++  const app = environment()
++  await app.start()
++  const open = () => loadPage('host/import/import',
++    c => app.host(c.action, c.payload, c.requestId))
++  const { page } = await open()
++  await page.load()
++  page.paste(input(roster(10)))
++  await page.save()
++
++  const { page: reopened } = await open()
++  await reopened.load()
++  assert.equal(reopened.data.preview.summary, '混双 10 队 · 男双 0 队 · 女双 2 队')
++})

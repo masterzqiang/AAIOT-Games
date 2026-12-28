@@ -1,0 +1,36 @@
+<view class="tree {{wide?'wide':''}}" wx:if="{{matches.length===4}}">
+  <view class="tree-top between"><text>半决赛一</text><text wx:if="{{wide}}">决赛与季军赛</text><text>半决赛二</text></view>
+  <view class="diagram">
+    <block wx:for="{{routes}}" wx:key="*this" wx:for-item="k">
+      <button class="wing side-{{k}}" data-id="{{matches[k].id}}" bindtap="select">
+        <view wx:for="{{matches[k].sides}}" wx:key="source" wx:for-item="s" class="seed center {{s.mine?'mine':''}}">
+          <block wx:if="{{s.id}}">
+            <view class="seed-row center"><text class="num">{{s.id}}</text><text wx:if="{{s.value!==''}}" class="seed-score {{s.winner?'win':''}}">{{s.value}}</text></view>
+            <view class="seed-title clamp">{{s.title}}</view>
+          </block><text wx:else>{{s.source}}</text>
+        </view>
+      </button>
+      <view class="links links-{{k}}">
+        <view class="fork"></view>
+        <view class="spur"></view>
+        <view class="winner-line"><view class="arrow-tip"></view><text wx:if="{{wide}}">胜者</text></view>
+        <view class="loser-line"><view class="arrow-tip"></view><text wx:if="{{wide}}">负者</text></view>
+        <view class="vs center">VS</view>
+      </view>
+    </block>
+    <view class="medals">
+      <button wx:for="{{routes}}" wx:key="*this" wx:for-item="k" class="medal {{k===0?'final':''}}" bindtap="select" data-id="{{matches[k+2].id}}">
+        <view class="center cup"><image wx:if="{{k===0 && (!matches[2].teams[0]||wide)}}" src="/assets/ui/trophy.svg"/>{{k?'季军赛':'决赛'}}</view>
+        <view wx:if="{{matches[k+2].teams[0] || matches[k+2].teams[1]}}" class="duel">
+          <view class="duel-side {{s.mine?'active-side':''}}" wx:for="{{matches[k+2].sides}}" wx:for-item="s" wx:key="source">
+            <text class="num">{{s.id||'待定'}}</text>
+            <text class="duel-name clamp" wx:if="{{wide}}">{{s.id?s.title:s.source}}</text>
+            <text wx:if="{{s.value!==''}}" class="points">{{s.value}}</text>
+          </view>
+        </view>
+        <view wx:elif="{{wide}}" class="caption">{{k?'胜者季军　/　负者第四名':'胜者冠军　/　负者亚军'}}</view>
+      </button>
+    </view>
+  </view>
+  <view class="tree-note">{{wide?'队号固定，晋级资格按小组赛成绩确定':'半决赛胜者争冠军，负者争季军'}}</view>
+</view>

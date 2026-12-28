@@ -1,0 +1,296 @@
+page {
+  background: #2352ff;
+}
+.fullscreen {
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+}
+.nav {
+  padding-left: 17px;
+}
+.toolbar {
+  padding: 3px 7px 10px;
+  justify-content: center;
+  gap: 6px;
+}
+.toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: #ffffff24;
+  white-space: nowrap;
+}
+.toolbar .jump {
+  background: #ffdf35;
+  color: #102154;
+}
+.refresh {
+  width: 21px;
+  height: 21px;
+  margin: 0 auto;
+}
+.warning {
+  background: #ffe1bf;
+  color: #102154;
+  text-align: center;
+  font-size: 13px;
+  padding: 5px;
+}
+.map {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #e4edff;
+}
+.paper {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  width: 1260px;
+  height: 900px;
+  transform-origin: left top;
+  color: #102154;
+  font-size: 16px;
+  line-height: 1.35;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 14px 60px #17378325;
+}
+.banner {
+  background: linear-gradient(132deg, #2352ff 52%, #1036c5);
+  padding: 12px 35px;
+  height: 120px;
+  color: white;
+  position: relative;
+}
+.logotype {
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  margin-bottom: 9px;
+}
+.poster {
+  font-size: 44px;
+  letter-spacing: -2px;
+}
+.poster text {
+  color: #ffdf35;
+}
+.stats > view {
+  min-width: 153px;
+  padding: 0 34px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 750;
+}
+.stats > view + view {
+  border-left: 1px solid #ffffff55;
+}
+.stats text {
+  color: #ffdf35;
+  font-style: italic;
+  font-weight: 1000;
+  font-size: 50px;
+  display: block;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.shuttle {
+  transform: rotate(-30deg);
+  position: absolute;
+  left: 615px;
+  top: 37px;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+.shuttle:before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 69%;
+  width: 240px;
+  border-bottom: 5px solid #ffdf35;
+  border-radius: 50%;
+  height: 22px;
+}
+.feathers {
+  width: 80px;
+  height: 59px;
+  background: repeating-linear-gradient(180deg, #fff 0px, #fff 7px, #a6c5fb 8px, #ebf3ff 9px);
+  clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 80%);
+}
+.cork {
+  width: 34px;
+  height: 32px;
+  background: white;
+  border-radius: 15px 2px 2px 15px;
+  border-right: 6px solid #ffdf35;
+}
+.inner {
+  padding: 0 34px;
+}
+.block {
+  height: 56px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #536387;
+}
+.block .sport {
+  font-size: 24px;
+  color: #102154;
+}
+.block .sport text {
+  background: #2352ff;
+  color: white;
+  font-size: 18px;
+  margin-right: 10px;
+  padding: 1px 9px;
+}
+.cell {
+  width: 290px;
+  background: #f1f6ff;
+  height: 157px;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid #d9e3f6;
+}
+.cell-top {
+  text-align: center;
+  background: #e3edff;
+}
+.cell-top text {
+  background: #2352ff;
+  color: white;
+  display: inline-block;
+  padding: 4px 20px;
+  font-size: 18px;
+  font-weight: 850;
+  transform: skewX(-14deg);
+}
+.mine {
+  border: 2px solid #ffdf35;
+}
+.mine .cell-top text {
+  background: #ffdf35;
+  color: #102154;
+}
+.match {
+  padding: 0 7px;
+  gap: 4px;
+  width: 100%;
+  height: 40px;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.match + .match {
+  border-top: 1px solid #d9e3f6;
+}
+.match .num {
+  font-size: 16px;
+  color: #2352ff;
+}
+.match .score {
+  font-size: 14px;
+  width: 42px;
+  color: #536387;
+  white-space: nowrap;
+}
+.match .mark {
+  color: #1036c5;
+  background: #fff3ad;
+}
+.prizes {
+  background: #f1f6ff;
+  text-align: center;
+  border-radius: 13px;
+  overflow: hidden;
+  font-size: 21px;
+  font-weight: 800;
+}
+.prizes > .row {
+  height: 120px;
+  background: #e4efff;
+  padding: 0 30px;
+  gap: 12px;
+}
+.prizes > .row:nth-child(3) {
+  background: #fff0d6;
+  color: #a54b11;
+}
+.prizes > .row:nth-child(5) {
+  background: #def8f2;
+  color: #007d6d;
+}
+.prizes > .row .flex {
+  border-left: 1px solid currentColor;
+  padding-left: 12px;
+  font-size: 24px;
+}
+.prizes .num {
+  font-size: 59px;
+  color: #2352ff;
+}
+.prizes > .row:nth-child(3) .num {
+  color: #ec6724;
+}
+.prizes > .row:nth-child(5) .num {
+  color: #007d6d;
+}
+.prizes .flex text:not(.num) {
+  font-size: 15px;
+  display: block;
+  margin-top: 4px;
+}
+.prizes > text {
+  font-size: 28px;
+  background: white;
+  color: #2352ff;
+  padding: 4px 8px;
+  border-radius: 50%;
+  margin: 0 10px;
+}
+.foot {
+  height: 71px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #536387;
+}
+.foot text {
+  color: #2352ff;
+  font-style: italic;
+}
+.bottom {
+  padding: 8px 0 calc(9px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-height: 520px) {
+  .bottom {
+    display: none;
+  }
+  .toolbar {
+    position: absolute;
+    left: 225px;
+    top: 4px;
+  }
+  .toolbar button {
+    height: 36px;
+  }
+  .nav {
+    min-height: 48px;
+  }
+}

@@ -1,0 +1,10 @@
+.event {
+  min-height: 120rpx;
+  text-align: left;
+}
+.event + .event {
+  border-top: 1px solid #e0e8fa;
+}
+.event .h3 {
+  word-break: break-all;
+}

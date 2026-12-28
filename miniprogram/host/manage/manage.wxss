@@ -1,0 +1,111 @@
+.heading .nav-link {
+  font-size: 25rpx;
+}
+.import-head {
+  padding: 22rpx 21rpx 22rpx 30rpx;
+  min-height: 130rpx;
+}
+.import-head .num {
+  font-size: 72rpx;
+  margin-right: 9rpx;
+}
+.import-head .bold {
+  font-size: 27rpx;
+}
+.import-button {
+  background: #ffdf35;
+  min-height: 44px;
+  padding: 0 21rpx;
+  border-radius: 19rpx;
+  gap: 10rpx;
+  color: #102154;
+  font-size: 28rpx;
+  font-weight: 600;
+  z-index: 2;
+}
+.empty {
+  padding: 60rpx 35rpx;
+}
+.roster {
+  height: 44vh;
+  max-height: 760rpx;
+}
+.roster-row {
+  padding: 10rpx 22rpx;
+  min-height: 100rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  gap: 25rpx;
+}
+.roster-row + .roster-row {
+  border-top: 1px solid #e3eaf9;
+}
+.picture {
+  height: 78rpx;
+  width: 78rpx;
+}
+.roster-row .num {
+  font-size: 35rpx;
+}
+.roster-row .muted {
+  font-size: 25rpx;
+  font-weight: 500;
+}
+.check {
+  background: #008f79;
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  color: white;
+  font-size: 24rpx;
+  border-radius: 50%;
+}
+.warn {
+  background: #ff594f;
+}
+.summary {
+  padding: 40rpx 32rpx;
+}
+.summary .sport {
+  font-size: 40rpx;
+}
+.truncate .small {
+  margin: 11rpx 0 25rpx;
+}
+.pair-summary {
+  padding: 32rpx 0 6rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.pair-summary .num {
+  font-size: 74rpx;
+}
+.pair-summary .flex + .flex {
+  border-left: 1px solid #ffffff55;
+}
+.guide {
+  padding: 17rpx 0;
+}
+.guide view {
+  display: flex;
+  gap: 36rpx;
+  align-items: center;
+  min-height: 78rpx;
+  font-size: 28rpx;
+}
+.guide .num {
+  font-size: 38rpx;
+}
+.links {
+  margin-top: 24rpx;
+}
+.links button {
+  font-size: 26rpx;
+}
+.action {
+  font-size: 39rpx;
+}
+.share {
+  font-size: 27rpx;
+}

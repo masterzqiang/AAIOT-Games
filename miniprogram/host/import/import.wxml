@@ -1,0 +1,41 @@
+<view class="page import">
+  <nav-head />
+  <view class="heading"><view class="title">导入名单</view>
+    <!-- demo:start --><button class="ghost demo-load" bindtap="sample">填入示例</button><!-- demo:end -->
+  </view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="load"/>
+  <block wx:if="{{!loading && !error}}">
+    <view class="h2">从表格复制姓名和性别</view>
+    <view class="muted small mt-sm">每人一行。性别用于配对和分配头像，公开名单不显示性别栏。</view>
+    <view class="panel mt paste" wx:if="{{!edit}}">
+      <textarea value="{{raw}}" bindinput="paste" maxlength="-1" cursor-spacing="50" placeholder="在这里粘贴 Excel 两列&#10;姓名　　 性别&#10;…　　　  男&#10;…　　　  女" />
+      <view class="between">
+        <button class="nav-link" bindtap="add" wx:if="{{!preview.count}}">＋ 逐行添加</button>
+        <button class="nav-link" bindtap="edit" wx:else>查看并修正 {{preview.count}} 行　›</button>
+      </view>
+    </view>
+    <view class="panel mt edit-list" wx:else>
+      <view class="between small muted list-head"><text>原行号　　姓名　　　　　性别</text><button bindtap="repaste">重新粘贴</button></view>
+      <scroll-view scroll-y class="rows" enhanced show-scrollbar>
+        <view wx:for="{{preview.rows}}" wx:key="line" class="entry {{item.error?'bad':''}}">
+          <view class="row">
+            <text class="num blue">{{item.line}}</text>
+            <input class="flex" value="{{item.name}}" maxlength="128" data-i="{{index}}" placeholder="姓名" bindinput="editName" cursor-spacing="75"/>
+            <picker mode="selector" range="{{options}}" data-i="{{index}}" bindchange="sex"><view class="sex ellipsis">{{item.sex||'选择'}} ▾</view></picker>
+            <button class="remove" bindtap="remove" data-i="{{index}}" aria-label="删除第{{item.line}}行">−</button>
+          </view>
+          <view wx:if="{{item.error}}" class="err">第 {{item.line}} 行 · {{item.error}}<button wx:if="{{item.extra}}" bindtap="dropExtra" data-i="{{index}}">移除多余列</button></view>
+        </view>
+        <button class="nav-link" bindtap="add">＋ 添加一行</button>
+      </scroll-view>
+    </view>
+    <view class="summary mt {{preview.valid?'positive':preview.count?'alert':'hint'}}">
+      <view class="h3">识别到 {{preview.count}} 人{{preview.issues?'，'+preview.issues+' 行待修正':preview.count?'，无重名':''}}</view>
+      <view class="mt-sm">{{preview.males}} 男　·　{{preview.females}} 女　/　最多可组 {{preview.mixed}} 支混双</view>
+      <view wx:if="{{!preview.valid && preview.count}}" class="small">请核对至 24 人，当前只能保存草稿。</view>
+    </view>
+    <view wx:if="{{notice}}" class="alert mt">{{notice}}</view>
+    <button class="action mt-lg" loading="{{saving}}" disabled="{{saving||!preview.count}}" bindtap="save">{{preview.valid?'确认导入':'保存草稿'}}<view class="circle-icon"><image src="/assets/ui/check-white.svg"/></view></button>
+    <button class="nav-link mt" bindtap="leave">返回参赛名单</button>
+  </block>
+</view>

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "champ-tree": "/components/champ-tree/champ-tree",
+    "match-info": "/components/match-info/match-info"
+  },
+  "pageOrientation": "auto",
+  "disableScroll": true
+}

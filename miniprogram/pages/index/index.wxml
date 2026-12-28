@@ -1,0 +1,34 @@
+<view class="welcome {{error?'offline':''}}" style="padding-top:{{top}}px;--landing-offset:{{top}}px">
+  <view class="sky">
+    <image class="hero" mode="scaleToFill" src="/assets/hero.jpg" aria-label="好球搭档！羽毛球双打赛" />
+    <view class="headplace" style="top:-{{top}}px"><nav-head home /></view>
+  </view>
+  <view class="lower">
+    <button class="pass between" bindtap="primary" disabled="{{loading}}">
+      <view class="pass-left row flex">
+        <view wx:if="{{home.me}}" class="pass-avatar"><portrait avatar="{{home.me.avatar}}" label="{{home.me.name}}" /></view>
+        <view wx:else class="invitation"><image src="/assets/ui/user.svg"/></view>
+        <view class="flex">
+          <text class="pass-name clamp {{home.me.name.length>4||!home.me?'compact':''}}">{{loading?'加载中':error?'暂未连接':home.me?home.me.name:home.title||'羽毛球双打赛'}}</text>
+          <view class="pass-sub ellipsis">{{home.me?home.me.no+' 号选手':home.isOwner?'赛事组织者':home?'双打邀请函':!loading&&!error&&!canCreate?'凭 6 位邀请码加入':'好球搭档！'}}</view>
+        </view>
+      </view>
+      <view class="divide"></view>
+      <view class="pass-right">
+        <view wx:if="{{home.eventDate && days>0}}" class="count">距比赛 <text class="num">{{days}}</text> 天</view>
+        <view class="count" wx:else>{{loading?'准备中':error?'点此重试':home?status:'欢迎参加'}}</view>
+        <view class="barcode"></view>
+      </view>
+    </button>
+    <view class="oops" wx:if="{{error}}">{{error}}</view>
+    <button class="action hot" bindtap="primary" disabled="{{loading}}">{{error?'重新连接':button}}<view class="circle-icon"><image src="/assets/ui/arrow-ink.svg"/></view></button>
+    <view class="welcome-links center">
+      <button wx:if="{{home.isOwner}}" bindtap="go" data-to="manage">组织赛事</button>
+      <button wx:if="{{!loading && (error || (!home && canCreate) || home.isOwner || home.me || home.phase==='DRAFT')}}" class="yellow" bindtap="go" data-to="join">加入赛事</button>
+      <button bindtap="go" data-to="events">我的赛事</button>
+      <button wx:if="{{(home.me && (home.revealed || home.phase!=='PAIRED')) || (home.isOwner && home.phase!=='DRAFT')}}" bindtap="go" data-to="board">全场对战图</button>
+      <button wx:else bindtap="go" data-to="book">技能图鉴</button>
+      <button wx:if="{{!home.isOwner}}" bindtap="go" data-to="rules">比赛规则</button>
+    </view>
+  </view>
+</view>

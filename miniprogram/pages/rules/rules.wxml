@@ -1,0 +1,28 @@
+<view class="page with-dock">
+  <nav-head />
+  <view class="heading"><view class="title">比赛规则</view></view>
+  <view class="segment">
+    <button wx:for="{{tabs}}" wx:key="tab" class="{{index===selected?'selected':''}}" data-i="{{index}}" bindtap="choose">{{item.tab}}</button>
+  </view>
+  <view class="ticket rule-heading">
+    <view class="perfs"></view>
+    <view class="sport yellow">{{current.title}}</view>
+    <view class="sub bold">{{current.subtitle}}</view>
+  </view>
+  <view class="panel sections">
+    <view class="row rule" wx:for="{{current.sections}}" wx:key="title">
+      <text class="num blue">0{{index+1}}</text>
+      <view class="flex"><view class="h3">{{item.title}}</view>
+        <view class="body-text">{{item.text}}</view></view>
+    </view>
+  </view>
+  <block wx:if="{{selected===2}}">
+    <button class="nav-link" bindtap="toggle">{{more?'收起':'展开'}}场边判定细则 {{more?'⌃':'⌄'}}</button>
+    <view class="panel inset small" wx:if="{{more}}">
+      <view>每轮盲抽不放回，四强从收齐的 12 张里重抽，余下 8 张收起。抽到上一轮的卡也有效。</view>
+      <view class="mt-sm">出牌方轻送给指定接球人。04 号由留场搭档接，未指定时由对方自行选人。违背限制就丢该分。</view>
+      <view class="mt-sm">亮过的卡由裁判暂存，同一阶段下一场归还。任一队达到 10 分后，双方本场停用。</view>
+    </view>
+  </block>
+  <tab-dock active="rules"/>
+</view>

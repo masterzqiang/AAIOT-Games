@@ -1,0 +1,41 @@
+.team-card {
+  padding: 46rpx 0 31rpx;
+  margin-top: 14rpx;
+}
+.photo {
+  width: 229rpx;
+  height: 229rpx;
+  border-radius: 50%;
+  border: 4rpx solid white;
+  margin: 0 auto 24rpx;
+}
+.player {
+  font-size: 36rpx;
+  font-weight: 800;
+  line-height: 1.3;
+  padding: 0 20rpx;
+}
+.symbol {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  transform: translateX(-50%);
+  font-size: 60rpx;
+  line-height: 1;
+}
+.team-card .num {
+  font-size: 46rpx;
+}
+.field {
+  min-height: 126rpx;
+  border-color: #2352ff;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+.note {
+  font-size: 27rpx;
+}
+.action {
+  margin-top: 86rpx;
+  min-height: 125rpx;
+}

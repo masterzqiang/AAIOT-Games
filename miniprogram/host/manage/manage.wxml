@@ -1,0 +1,57 @@
+<view class="page">
+  <nav-head />
+  <view class="heading"><view class="title">{{!h||h.phase==='DRAFT'?'参赛名单':h.phase==='PAIRED'?'配对已完成':'组织赛事'}}</view>
+    <button class="nav-link small" bindtap="go" data-to="events">我的赛事 ›</button></view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="load"/>
+  <view class="alert mb" wx:if="{{notice}}">{{notice}}</view>
+  <block wx:if="{{h && h.phase==='DRAFT'}}">
+    <view class="muted small mb">{{h.title}}　{{h.eventDate}}</view>
+    <view class="ticket between import-head">
+      <view class="perfs"></view>
+      <view class="row bold"><text class="num">{{h.roster.count}}</text>人　 男 {{h.roster.males}}　女 {{h.roster.females}}</view>
+      <button bindtap="go" data-to="import" class="import-button center"><image src="/assets/ui/upload.svg" class="icon" />{{h.roster.count?'编辑名单':'导入名单'}}</button>
+    </view>
+    <scroll-view class="panel roster mt" wx:if="{{h.roster.count}}" scroll-y enhanced show-scrollbar>
+      <view class="row roster-row" wx:for="{{h.roster.rows}}" wx:key="no">
+        <view class="picture"><portrait avatar="{{portraits[index]}}" class="roster-portrait" label="{{item.name}}" /></view>
+        <text class="num">{{item.no}}</text><view class="flex"><view class="clamp">{{item.name||'缺姓名'}}</view><view wx:if="{{item.error}}" class="small coral">{{item.error}}</view></view>
+        <text class="muted">{{item.sex}}</text><view class="check {{item.error?'warn':''}}">{{item.error?'!':'✓'}}</view>
+      </view>
+    </scroll-view>
+    <view wx:else class="panel empty mt">
+      <view class="h2">从 24 位选手开始</view>
+      <view class="muted mt-sm">复制表格中的姓名和性别，粘贴后可逐行修正。确认名单后，系统会为选手分配 01–24 号。</view>
+      <button class="action mt-lg" bindtap="go" data-to="import">导入参赛名单</button>
+    </view>
+    <block wx:if="{{h.roster.count}}">
+      <view wx:if="{{h.roster.valid}}" class="tc bold small mt">名单已确认　·　<text wx:for="{{pairs}}" wx:key="label">{{item.n}} 队{{item.label}}　</text></view>
+      <view wx:else class="alert mt">请补齐 24 人并修正异常行，再锁定名单。</view>
+      <button class="action mt" bindtap="pair" loading="{{busy}}" disabled="{{busy||!h.roster.valid}}">锁定名单并配对<view class="circle-icon"><image src="/assets/ui/shuffle.svg"/></view></button>
+      <view class="tc muted small mt">未在线的选手也会参与配对</view>
+    </block>
+  </block>
+  <block wx:elif="{{h}}">
+    <view class="ticket summary">
+      <view class="perfs"></view>
+      <view class="tc truncate"><view class="sport">{{h.phase==='PAIRED'?'12 支队伍已组成':status}}</view><view class="ellipsis small">{{h.title}} {{h.eventDate}}</view></view>
+      <view class="row dash pair-summary">
+        <view wx:for="{{pairs}}" wx:key="label" class="flex tc"><text class="num yellow">{{item.n>9?item.n:'0'+item.n}}</text> {{item.label}}</view>
+      </view>
+    </view>
+    <view class="between mt-lg"><view class="section">邀请选手参赛</view><text class="muted small">{{unclaimed}} 人未认领</text></view>
+    <view class="guide">
+      <view><text class="num coral">01</text>点「单人发码」，为每位选手生成邀请码。</view>
+      <view><text class="num coral">02</text>复制 6 位邀请码，私发给选手本人。</view>
+      <view><text class="num coral">03</text>选手在首页点「加入赛事」输入邀请码。</view>
+    </view>
+    <view class="hint row gap"><image src="/assets/ui/lock.svg" class="icon"/>配对结果已保存，重播不会换人。</view>
+    <view class="row gap mt">
+      <!-- demo:start --><button class="line-btn flex" bindtap="preview">预览活动入口</button><!-- demo:end -->
+      <button wx:if="{{!hideShare}}" class="line-btn flex share" open-type="share">分享活动邀请</button>
+      <button class="secondary flex" bindtap="go" data-to="codes">单人发码</button>
+    </view>
+    <button wx:if="{{canCopyPath && !hideShare}}" class="nav-link mt" bindtap="copyPath">复制体验版路径</button>
+    <button class="action mt-lg" bindtap="control">{{h.phase==='PAIRED'?'核对队名并准备开赛':'进入赛务控制台'}}<view class="circle-icon"><image src="/assets/ui/arrow-white.svg"/></view></button>
+    <view class="row between links"><button class="nav-link" bindtap="go" data-to="teams">查看 12 支队伍</button><button class="nav-link" bindtap="participate" disabled="{{checkingSelf}}">我也参赛</button><button class="nav-link" bindtap="go" data-to="audit">操作记录</button></view>
+  </block>
+</view>

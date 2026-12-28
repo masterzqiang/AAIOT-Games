@@ -1,0 +1,95 @@
+<view class="reel {{quiet?'quiet':''}} {{expanded || map?'landscape':''}}">
+  <image class="fill mount" src="/book/paper/{{card.paper}}.png" aria-hidden="true"/>
+  <image class="fill film-sheet" src="/book/paper/ivory.png" aria-hidden="true"/>
+  <image class="washi" src="/book/paper/{{card.tape}}.png" aria-hidden="true"/>
+  <view class="film-heading">
+    <text class="digits film-number">{{card.number}}</text>
+    <view class="ink-title film-name {{card.name.length>4?'long-name':''}}">
+      <image class="marker" src="/book/paper/marker.png" aria-hidden="true"/>
+      <text>{{card.name}}</text>
+    </view>
+    <button class="return-card pen" bindtap="close" hover-class="tap-down" aria-label="返回技能卡面">
+      <image class="back-glyph" src="/book/paper/turn.svg" aria-hidden="true"/>回卡面
+    </button>
+  </view>
+  <view class="print">
+    <view class="screen">
+      <video wx:if="{{source}}" hidden="{{map}}" id="skill-video" class="projector" src="{{source}}"
+          object-fit="contain" autoplay="{{true}}" loop="{{false}}" controls="{{full}}"
+          show-center-play-btn="{{false}}" enable-progress-gesture="{{full}}" show-mute-btn="{{true}}"
+          bindloadedmetadata="metadata" bindplay="started" bindpause="paused" bindwaiting="waiting"
+          binderror="failed" bindtimeupdate="progress" bindended="ended" bindfullscreenchange="resized" bindtap="toggle"
+          aria-label="{{card.name}}，{{card.film.duration}}秒技能演示{{card.film.topic?'，含战术图解':''}}"/>
+      <button wx:if="{{card.film.topic && (map || !source)}}" class="still" bindtap="showMap"
+          aria-label="{{map?'收起':'放大'}}战术图解，{{card.film.topic}}">
+        <image class="fill" mode="aspectFit" src="/book/tactics/{{card.id}}.jpg"/>
+      </button>
+      <view wx:elif="{{!source}}" class="missing">
+        <image class="fill" src="/book/paper/{{card.paper}}.png" aria-hidden="true"/>
+        <image class="prop-pic" mode="aspectFit" src="/book/paper/prop-{{card.number}}.png" aria-hidden="true"/>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{map}}" class="map-bar">
+    <text>{{card.name}} · {{card.film.topic}}</text>
+    <button class="collapse pen" bindtap="collapse" hover-class="tap-down">收起图解</button>
+  </view>
+  <block wx:elif="{{source}}">
+    <view class="transport">
+      <button class="toggle" bindtap="toggle" hover-class="tap-down" aria-label="{{phase==='playing'?'暂停':phase==='ended'?'重播':'播放'}}">
+        <view class="round">
+          <view wx:if="{{phase==='playing'}}" class="pause"></view>
+          <view wx:elif="{{phase==='loading'}}" class="spinner"></view>
+          <image wx:else class="round-glyph" src="{{phase==='ended'?'/assets/ui/refresh-blue.svg':'/assets/ui/play.svg'}}" aria-hidden="true"/>
+        </view>
+      </button>
+      <slider class="scrubber" min="0" max="{{card.film.duration*10}}" step="1" value="{{tick}}"
+          block-color="#133eb8" block-size="13" activeColor="#133eb8" backgroundColor="#c8d3e0"
+          bindchanging="scrub" bindchange="seek" aria-label="播放进度"/>
+      <text class="clock">{{position}} / {{total}}</text>
+      <button class="enlarge" bindtap="enlarge" hover-class="tap-down" aria-label="{{expanded?'退出全屏':'全屏播放'}}">
+        <text wx:if="{{expanded}}" class="pen">收起</text>
+        <image wx:else class="expand-glyph" src="/assets/ui/expand.svg" aria-hidden="true"/>
+      </button>
+    </view>
+    <view wx:if="{{card.film.topic}}" class="chapters">
+      <button class="segment-btn pen {{!diagram?'chosen':''}}" bindtap="fromStart" hover-class="tap-down"
+          aria-label="从头播放技能演示" aria-pressed="{{!diagram}}">
+        <text class="at">0:00</text><view class="chapter-title">
+          <image wx:if="{{!diagram}}" class="marker" src="/book/paper/marker.png" aria-hidden="true"/>
+          <text>技能演示</text>
+        </view>
+      </button>
+      <image class="between-arrow" src="/book/paper/arrow.svg" aria-hidden="true"/>
+      <button class="segment-btn pen {{diagram?'chosen':''}}" bindtap="tactics" hover-class="tap-down"
+          aria-label="从第8秒播放战术图解，{{card.film.topic}}" aria-pressed="{{diagram}}">
+        <text class="at">0:08</text><view class="chapter-title">
+          <image wx:if="{{diagram}}" class="marker" src="/book/paper/marker.png" aria-hidden="true"/>
+          <text>战术图解</text>
+        </view>
+      </button>
+    </view>
+    <view wx:else class="quote-line pen">
+      <image class="spark" src="/book/paper/gold-star.svg" aria-hidden="true"/>
+      <text>“{{card.quote}}”</text>
+    </view>
+  </block>
+  <view wx:else class="recover">
+    <view>{{message || '战术图解'}}</view>
+    <button wx:if="{{phase==='error'}}" class="retry pen" bindtap="openFilm" hover-class="tap-down">
+      <image class="retry-glyph" src="/assets/ui/refresh-blue.svg" aria-hidden="true"/>重试
+    </button>
+  </view>
+  <view class="footnote" wx:if="{{card.film.topic}}">
+    <image class="spark" src="/book/paper/gold-star.svg" aria-hidden="true"/>
+    <text>{{card.film.topic}}</text>
+    <button class="see-map pen" bindtap="showMap" hover-class="tap-down">
+      <text>放大图解</text>
+      <image class="map-line" src="/book/paper/squiggle.svg" aria-hidden="true"/>
+    </button>
+  </view>
+  <view wx:else class="footnote one-cue">{{card.notes[0]}}</view>
+  <view class="extra-notes" wx:if="{{!source && card.film.topic}}">
+    <view wx:for="{{card.notes}}" wx:key="*this">{{item}}</view>
+  </view>
+</view>

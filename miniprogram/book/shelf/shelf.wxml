@@ -1,0 +1,72 @@
+<view class="page with-dock journal shelf {{quiet?'quiet':''}}">
+  <nav-head />
+  <view class="mast">
+    <view class="ink-title">
+      <image class="marker" src="/book/paper/marker.png" aria-hidden="true"/>
+      <text>技能图鉴</text>
+    </view>
+    <view class="flight" aria-hidden="true">
+      <image class="trail" src="/book/paper/trail.svg"/>
+      <image class="bird" src="/book/paper/bird.svg"/>
+    </view>
+    <view class="total pen">
+      <image class="fill" src="/book/paper/circle.svg" aria-hidden="true"/>
+      <text class="digits">{{total}}</text> 张
+    </view>
+  </view>
+  <view class="segment">
+    <button wx:for="{{tabs}}" wx:key="name" class="tab pen {{index===selected?'selected':''}}"
+        data-i="{{index}}" bindtap="filter" aria-pressed="{{index===selected}}" hover-class="tap-down">
+      <image class="tab-paper" src="/book/paper/{{index===selected?'paint':item.paper}}.png" aria-hidden="true"/>
+      <image wx:if="{{index===selected}}" class="rays" src="/book/paper/rays.svg" aria-hidden="true"/>
+      <text>{{item.name}}</text>
+    </button>
+  </view>
+  <view class="gallery {{selected?'wide':'compact'}} {{reverse?'reverse':''}}"
+      bindtouchstart="startMove" bindtouchend="endMove" bindtouchcancel="cancelMove">
+    <view wx:for="{{items}}" wx:key="id" class="slot slot-{{index}} {{item.film.topic?'diagram-slot':''}} {{opening===item.number?'opening':''}}">
+      <button class="skill" bindtap="flip" data-no="{{item.number}}" hover-class="picked" hover-start-time="0" hover-stay-time="60"
+        aria-label="{{item.number}} {{item.category}} {{item.name}}，查看技能">
+      <view class="memo">
+        <image class="fill memo-paper" src="/book/paper/{{item.paper}}.png" aria-hidden="true"/>
+        <image class="washi" src="/book/paper/{{item.tape}}.png" aria-hidden="true"/>
+        <view class="serial digits">{{item.number}}</view>
+        <image class="doodle" src="/book/paper/{{index%3===0?'spark':'star'}}.svg" aria-hidden="true"/>
+        <view class="picture">
+          <view class="sticker">
+            <view class="cut {{item.id}}"><image class="character" src="/book/art/{{item.id}}.jpg" aria-hidden="true"/></view>
+          </view>
+        </view>
+        <view class="caption">
+          <view class="name pen">
+            <image wx:if="{{selected}}" class="marker" src="/book/paper/marker.png" aria-hidden="true"/>
+            <text>{{item.name}}</text>
+              <image wx:if="{{selected}}" class="rays" src="/book/paper/rays.svg" aria-hidden="true"/>
+          </view>
+          <block wx:if="{{selected}}">
+            <view class="line pen"><text wx:for="{{item.phrases}}" wx:for-item="phrase" wx:key="*this">{{phrase}}</text></view>
+            <view class="target pen"><image class="fill" src="/book/paper/ivory.png" aria-hidden="true"/><text>{{item.targetLabel}}</text></view>
+          </block>
+        </view>
+      </view>
+      </button>
+      <button wx:if="{{hasFilms || item.film.topic}}" class="screen-tab {{item.film.topic?'with-map':''}}"
+          bindtap="flip" data-no="{{item.number}}" data-play="1" hover-class="screen-pressed"
+          aria-label="{{item.name}}，{{hasFilms?'播放 '+item.film.duration+' 秒演示':''}}{{item.film.topic?'，含战术图解':''}}">
+        <view class="seal pen">
+          <image wx:if="{{hasFilms}}" src="/assets/ui/play.svg" aria-hidden="true"/>
+          <text wx:if="{{item.film.topic}}">图解</text>
+        </view>
+      </button>
+    </view>
+  </view>
+  <view class="tip" wx:if="{{selected}}">技能卡在现场领取，本页可查阅玩法。</view>
+  <button class="pager pen" bindtap="change" hover-class="tap-down">
+    <image class="rays" src="/book/paper/rays.svg" aria-hidden="true"/>
+    <image wx:if="{{selected || end}}" class="arrow left" src="/book/paper/arrow.svg" aria-hidden="true"/>
+    <text>{{selected?'返回全部图鉴':end?'上一页':'下一页'}}</text>
+    <text wx:if="{{!selected}}" class="digits">{{end?'01 – 06':'07 – 12'}}</text>
+    <image wx:if="{{!end}}" class="arrow" src="/book/paper/arrow.svg" aria-hidden="true"/>
+  </button>
+  <tab-dock active="book"/>
+</view>

@@ -1,0 +1,35 @@
+<view class="page with-dock">
+  <nav-head />
+  <view class="heading"><view class="title">搭档默契卡</view><view wx:if="{{p}}" class="pill solid">{{p.team.teamId}} 队</view></view>
+  <ui-state bind:again="load" loading="{{loading}}" error="{{error}}" />
+  <block wx:if="{{p}}">
+    <view class="alert mb" wx:if="{{offline}}" bindtap="load">{{offline}} · 点此刷新</view>
+    <view class="ticket mate-card">
+      <view class="perfs"></view>
+      <view class="row mate">
+        <view class="picture"><portrait avatar="{{p.mate.avatar}}" /></view>
+        <view class="flex"><view class="mate-name clamp {{p.mate.name.length>6?'long':''}}">{{p.mate.name}}</view>
+          <view class="yellow bold mt-sm">{{p.mate.no}} 号　/　我的搭档</view></view>
+      </view>
+      <view class="row dash tags"><text>平时喜欢</text>
+        <view class="row flex wrap">
+          <text class="tag" wx:for="{{p.theirs.tags}}" wx:key="*this">{{item}}</text>
+          <text wx:if="{{!p.theirs.tags.length}}">等搭档来填写</text>
+        </view>
+      </view>
+      <view class="quote" wx:if="{{p.theirs.intro}}">「{{p.theirs.intro}}」</view>
+    </view>
+    <view class="between small private">
+      <text class="muted">仅搭档可见</text>
+      <button class="row gap bold edit" bindtap="go" data-to="profile">{{finished?'查看我的偏好':p.mine.version?'编辑我的偏好':'填写我的偏好'}}<image class="icon" src="/assets/ui/edit.svg"/></button>
+    </view>
+    <view class="between team-row">
+      <button class="row blue bold" bindtap="go" data-to="{{p.phase==='PAIRED'?'rename':'board'}}">{{team}}<image class="icon" src="/assets/ui/next-blue.svg"/></button>
+      <button class="muted" bindtap="replay">↻ 重播揭晓</button>
+    </view>
+    <button wx:if="{{p.phase==='PAIRED'}}" class="action" bindtap="go" data-to="rename">{{p.team.name?'一起改队名':'一起取队名'}}<view class="circle-icon"><image src="/assets/ui/arrow-white.svg"/></view></button>
+    <button wx:else class="action" bindtap="go" data-to="board">{{finished?'查看比赛结果':'查看我的对手'}}<view class="circle-icon"><image src="/assets/ui/arrow-white.svg"/></view></button>
+    <button class="nav-link" bindtap="go" data-to="teams">查看 12 支队伍</button>
+  </block>
+  <tab-dock active="teams" />
+</view>

@@ -1,0 +1,23 @@
+<view class="page with-dock">
+  <nav-head />
+  <view class="heading"><view class="title">搭档名单</view><view class="row gap" wx:if="{{teams.length}}"><text class="num blue">12</text>队</view></view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="load"/>
+  <view class="alert mb" bindtap="load" wx:if="{{offline}}">{{offline}} · {{time}} · 点此刷新</view>
+  <block wx:if="{{teams.length}}">
+    <view class="row legend muted"><text>队号</text><text>队名</text><text>双打搭档</text></view>
+    <view class="panel lineup">
+      <view wx:for="{{teams}}" wx:key="teamId" class="row pair {{item.mine?'mine':''}} {{index%3===2?'end':''}}" data-group="{{item.teamId[0]}}" bindtap="pool" hover-class="pressed" role="button" aria-label="查看{{item.teamId}}同组对手">
+        <text class="num">{{item.teamId}}</text>
+        <view class="faces row">
+          <view class="photo"><portrait avatar="{{item.players[0].avatar}}"/></view>
+          <view class="photo"><portrait avatar="{{item.players[1].avatar}}"/></view>
+        </view>
+        <view class="team row"><text class="clamp">{{item.title}}</text><button wx:if="{{item.mine}}" class="me" catchtap="mine">我</button></view>
+        <view class="players flex"><text class="clamp" wx:for="{{item.players}}" wx:for-item="player" wx:key="no">{{player.name}}</text></view>
+      </view>
+    </view>
+    <view class="small muted tc mt-sm">点队伍看小组对手{{myNo?'，点「我」看搭档':''}}</view>
+    <button wx:if="{{isOwner}}" class="nav-link" bindtap="manage">回到赛事管理</button>
+  </block>
+  <tab-dock active="teams" />
+</view>

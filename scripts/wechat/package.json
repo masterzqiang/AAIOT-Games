@@ -1,0 +1,8 @@
+{
+  "name": "aaiot-wechat-tests",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "miniprogram-automator": "^0.12.1"
+  }
+}

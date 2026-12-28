@@ -1,0 +1,14 @@
+import type { Call,Response } from '../shared/types'
+const env = '__ENV__'
+export const initialEvent = ''
+export const storageKey = 'aaiot:cloud:'+env
+export function start() {
+  if (env && wx.cloud) wx.cloud.init({env,traceUser:false})
+}
+export async function send(request:Call):Promise<Response> {
+  if (!env || !wx.cloud) return {ok:false,code:'CONFIG_REQUIRED',message:'请配置微信云环境，并用支持云开发的微信版本打开'}
+  const response=await wx.cloud.callFunction({name:'event',data:request as unknown as Record<string,unknown>})
+  const result=response.result as unknown as Response
+  if (!result || typeof result.ok!=='boolean') throw new Error('INVALID_RESPONSE')
+  return result
+}

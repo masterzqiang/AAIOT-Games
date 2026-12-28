@@ -1,0 +1,58 @@
+.profile {
+  padding: 34rpx;
+}
+.who {
+  gap: 34rpx;
+  padding-bottom: 28rpx;
+}
+.who .sport {
+  font-size: 47rpx;
+}
+.my-photo {
+  width: 171rpx;
+  height: 171rpx;
+  border-radius: 50%;
+  border: 4rpx solid white;
+}
+.choices {
+  gap: 14rpx;
+  margin: 24rpx 0 0;
+}
+.choices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18rpx;
+  background: #ffffff20;
+  min-height: 44px;
+  font-size: 26rpx;
+  font-weight: 650;
+  width: 31.5%;
+  border: 1px solid #ffffff44;
+}
+.choices button.on {
+  background: #ffdf35;
+  color: #102154;
+}
+.choices button[disabled] {
+  opacity: 1;
+}
+.writing {
+  margin-top: 24rpx;
+  padding: 20rpx 22rpx;
+  color: #102154;
+  background: #fff;
+  border-radius: 23rpx;
+  text-align: right;
+}
+.writing textarea {
+  width: 100%;
+  height: 135rpx;
+  line-height: 1.55;
+  text-align: left;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.nav-link {
+  color: #102154;
+}

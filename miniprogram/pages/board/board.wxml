@@ -1,0 +1,60 @@
+<view class="page with-dock board">
+  <nav-head />
+  <view class="heading"><view class="title">全场对战图</view>
+    <button class="secondary expand" wx:if="{{v}}" bindtap="full"><image class="icon" src="/assets/ui/expand.svg"/>展开全图</button>
+  </view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="refresh"/>
+  <view wx:if="{{offline}}" class="alert mb" bindtap="refresh">{{offline}} · {{time}} · 点击重试</view>
+  <block wx:if="{{v}}">
+    <view wx:if="{{v.placements.length}}" class="places ticket">
+      <view wx:for="{{v.placements}}" wx:key="teamId" class="place tc">
+        <view class="yellow bold">{{item.rank}}</view><view class="num">{{item.teamId}}</view><view class="small clamp">{{item.title}}</view>
+      </view>
+    </view>
+    <view class="pool">
+      <view class="between pool-tabs">
+        <button wx:for="{{v.pools}}" wx:key="group" class="{{selected===index?'chosen':''}}" data-i="{{index}}" bindtap="choose">{{item.group}} 组{{item.mine?' · 我':''}}</button>
+      </view>
+      <button wx:for="{{v.pools[selected].matches}}" wx:key="id" class="row game" data-id="{{item.id}}" bindtap="inspect">
+        <text class="num {{item.sides[0].mine?'yellow':''}}">{{item.sides[0].id}}</text>
+        <text class="flex clamp {{item.sides[0].mine?'yellow':''}}">{{item.sides[0].title}}</text>
+        <text class="num result">{{item.result}}</text>
+        <text class="flex clamp {{item.sides[1].mine?'yellow':''}}">{{item.sides[1].title}}</text>
+        <text class="num {{item.sides[1].mine?'yellow':''}}">{{item.sides[1].id}}</text>
+      </button>
+    </view>
+    <block wx:if="{{v.pools[selected].done}}">
+      <button class="between rank-toggle" bindtap="toggleRank">
+        <text>{{v.pools[selected].group}} 组 · 已打 {{v.pools[selected].done}} / 3 场</text>
+        <text class="{{v.pools[selected].rank.state==='PENDING_DECISION'?'coral':'blue'}}">{{v.pools[selected].rank.state==='PENDING_DECISION'?'待现场裁决':showRank?'收起积分':'查看积分'}} {{showRank?'⌃':'⌄'}}</text>
+      </button>
+      <view class="rank" wx:if="{{showRank}}">
+        <view class="row"><text>排名</text><text>队号</text><text>胜场</text><text>得失分</text><text>净胜分</text></view>
+        <view wx:for="{{v.pools[selected].rank.standings}}" wx:key="team" class="row {{item.team===b.myTeam?'blue bold':''}}">
+          <text>{{v.pools[selected].rank.order?index+1:'–'}}</text><text>{{item.team}}</text><text>{{item.wins}}</text>
+          <text>{{item.points}} / {{item.against}}</text><text>{{item.diff>0?'+':''}}{{item.diff}}</text>
+        </view>
+        <view wx:if="{{v.pools[selected].rank.decision}}" class="small tc muted mt-sm">现场裁决 · {{v.pools[selected].rank.decision.method==='SERVICE'?'发球加赛':'重发仍同分后抽签'}}</view>
+      </view>
+    </block>
+    <view class="between section-head">
+      <view class="section">四强淘汰赛</view>
+      <view class="row keys"><text class="blue">胜者</text><text>负者</text></view>
+    </view>
+    <champ-tree matches="{{v.knockouts}}" bind:select="tree" />
+    <view class="between section-head"><view class="section">现场抽奖</view><view class="small muted bold">小组赛结束后</view></view>
+    <view class="awards">
+      <view class="tc bold">未晋级的 8 队按队抽签</view>
+      <view class="prizes row">
+        <view class="flex center"><text class="num blue">3</text> 队获幸运搭档奖</view>
+        <view class="flex center"><text class="num blue">5</text> 队获安慰奖</view>
+      </view>
+      <view class="muted small tc">第四名直接领安慰奖，不参加抽签</view>
+    </view>
+    <view class="between foot"><button class="nav-link" bindtap="more">{{b.isOwner?'赛务控制台':'查看搭档名单'}}</button>
+      <button class="row gap" bindtap="refresh"><text>{{time}}</text><image class="icon" src="/assets/ui/refresh-blue.svg"/>刷新</button>
+    </view>
+  </block>
+  <tab-dock active="board" />
+  <match-info game="{{focus}}" admin="{{b.isOwner && !offline}}" bind:close="close" bind:score="score"/>
+</view>

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 2,
+  "categories": [
+    {
+      "name": "装备",
+      "textColor": "#2352FF",
+      "backgroundColor": "#DCEAFF",
+      "accentColor": "#2352FF"
+    },
+    {
+      "name": "配合",
+      "textColor": "#007D6D",
+      "backgroundColor": "#CEF6EF",
+      "accentColor": "#00BBA1"
+    },
+    {
+      "name": "演技",
+      "textColor": "#C42C48",
+      "backgroundColor": "#FFE2E9",
+      "accentColor": "#FF594F"
+    },
+    {
+      "name": "特训",
+      "textColor": "#7138CF",
+      "backgroundColor": "#EAE4FF",
+      "accentColor": "#8F6CFF"
+    }
+  ],
+  "rules": {
+    "title": "每队每场最多用 1 次",
+    "subtitle": "只用本队抽到的卡，不交换，不复制对手技能。",
+    "sections": [
+      {
+        "title": "小组赛前，12 队同时盲抽",
+        "text": "每队抽 1 张，两场小组赛沿用同一张卡。每场都可选择不用，次数不累积。"
+      },
+      {
+        "title": "四强重新抽卡",
+        "text": "小组赛后收齐 12 张洗匀，四强各抽 1 张。半决赛和决赛或季军赛沿用这张卡。"
+      },
+      {
+        "title": "发球前亮牌",
+        "text": "双方均未到 10 分时，每球只生效 1 张。同时亮牌，发球方优先，另一方保留卡。"
+      },
+      {
+        "title": "一回合定一分",
+        "text": "出牌方轻送球，胜方得 1 分并获发球权。本回合禁杀球、禁追身球。"
+      }
+    ],
+    "detailTitle": "只用本队抽到的卡，每场最多用 1 次。",
+    "detailFooter": "技能只限对手 1 个回合，胜方得 1 分。"
+  },
+  "cards": [
+    {
+      "id": "skill-01",
+      "number": "01",
+      "name": "专业不对口",
+      "category": "装备",
+      "targetCount": 1,
+      "targetLabel": "点名 1 人",
+      "quote": "羽毛球队把你租给国乒了！",
+      "rule": "点名对方一人，整回合只能用乒乓球拍。第一拍必须自己接，之后搭档可以补位。"
+    },
+    {
+      "id": "skill-02",
+      "number": "02",
+      "name": "左右脑互搏",
+      "category": "装备",
+      "targetCount": 1,
+      "targetLabel": "点名 1 人",
+      "quote": "你的惯用手已被踢出群聊。",
+      "rule": "点名对方一人，整回合换成平时不拿拍的手。左撇子换右手，打完才能换回来。"
+    },
+    {
+      "id": "skill-03",
+      "number": "03",
+      "name": "尚方宝拍",
+      "category": "装备",
+      "targetCount": 1,
+      "targetLabel": "点名 1 人",
+      "quote": "爱卿，双手接旨！",
+      "rule": "点名对方一人，每次击球时必须双手一起握住同一支球拍的拍柄。单手击球就丢掉本回合。"
+    },
+    {
+      "id": "skill-04",
+      "number": "04",
+      "name": "带薪摸鱼",
+      "category": "配合",
+      "targetCount": 1,
+      "targetLabel": "点名 1 人",
+      "quote": "你下班，他加班。",
+      "rule": "点名一人去场外当解说，搭档独自接球。对方只守单打宽度，你方仍守双打全场。"
+    },
+    {
+      "id": "skill-05",
+      "number": "05",
+      "name": "共同一作",
+      "category": "配合",
+      "targetCount": 2,
+      "targetLabel": "整队 2 人",
+      "quote": "名字排一起，球也得一起打。",
+      "rule": "指定对方谁先接。接下来两人必须轮流回球，同一人连续包办本队两拍就丢掉本回合。"
+    },
+    {
+      "id": "skill-06",
+      "number": "06",
+      "name": "工位焊死",
+      "category": "配合",
+      "targetCount": 2,
+      "targetLabel": "整队 2 人",
+      "quote": "坐回工位，禁止串岗！",
+      "rule": "你给对方分左右半场。按击球点判定，越过中线延长线击球就丢掉本回合，线上球谁都能接。"
+    },
+    {
+      "id": "skill-07",
+      "number": "07",
+      "name": "外卖到了",
+      "category": "演技",
+      "targetCount": 1,
+      "targetLabel": "点名 1 人",
+      "quote": "您好，您的羽球奶茶到了。",
+      "rule": "点名一人用空手托住纸杯底，杯里放一只羽毛球。不能捏杯壁，杯或球掉落就丢掉本回合。"
+    },
+    {
+      "id": "skill-08",
+      "number": "08",
+      "name": "导师来电",
+      "category": "演技",
+      "targetCount": 1,
+      "targetLabel": "点名 1 人",
+      "quote": "喂？我没打球，在跑实验！",
+      "rule": "点名一人，每次击球时空手要在肩旁比个打电话的手势，嘴里还得说「好的老师」。"
+    },
+    {
+      "id": "skill-09",
+      "number": "09",
+      "name": "现场答辩",
+      "category": "演技",
+      "targetCount": 2,
+      "targetLabel": "整队 2 人",
+      "quote": "最后一版，真的是最后一版。",
+      "rule": "对方每次回球，击球人喊「能过吗？」搭档马上接「再改！」谁打球谁提问，换人就换词。"
+    },
+    {
+      "id": "skill-10",
+      "number": "10",
+      "name": "食堂掌勺",
+      "category": "特训",
+      "targetCount": 1,
+      "targetLabel": "点名 1 人",
+      "quote": "师傅，颠两下，别把肉颠走！",
+      "rule": "点名对方一人，球拍当锅铲。每次都要等球落到腰部以下再向上托，不能在高处拦截。"
+    },
+    {
+      "id": "skill-11",
+      "number": "11",
+      "name": "定向投稿",
+      "category": "特训",
+      "targetCount": 2,
+      "targetLabel": "整队 2 人",
+      "quote": "投错分区，直接退稿！",
+      "rule": "指定你方左或右半场。对方回球若落地，只能落进指定区，中线算进。你方接起则继续打。"
+    },
+    {
+      "id": "skill-12",
+      "number": "12",
+      "name": "霸王龙返祖",
+      "category": "特训",
+      "targetCount": 1,
+      "targetLabel": "点名 1 人",
+      "quote": "胳膊短了，气势不能输！",
+      "rule": "点名一人，持拍侧腋下夹一张折好的纸，像小短手一样接球。掉纸就输掉本回合，停球再捡。"
+    }
+  ],
+  "policy": {
+    "offlineOnly": true,
+    "deckSize": 12,
+    "drawStages": [
+      {
+        "before": "GROUP",
+        "teams": 12,
+        "simultaneous": true,
+        "cardsPerTeam": 1,
+        "withoutReplacement": true,
+        "retainedFor": [
+          "GROUP"
+        ]
+      },
+      {
+        "before": "SEMI",
+        "teams": 4,
+        "returnAllAndShuffle": true,
+        "cardsPerTeam": 1,
+        "withoutReplacement": true,
+        "sameCardAsPreviousStageAllowed": true,
+        "retainedFor": [
+          "SEMI",
+          "MEDALS"
+        ]
+      }
+    ],
+    "ownerOnly": true,
+    "perTeamPerMatch": 1,
+    "optional": true,
+    "carryOver": false,
+    "ralliesPerUse": 1,
+    "pointsPerRally": 1,
+    "perRallyLimit": 1,
+    "priority": "SERVING_TEAM",
+    "stopAtEitherScore": 10
+  }
+}

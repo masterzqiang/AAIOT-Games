@@ -1,0 +1,10 @@
+<view class="head {{dark?'inverse':''}}" style="height:{{metrics.bottom}}px;padding-top:{{metrics.top}}px">
+  <view class="head-line" style="height:{{metrics.height}}px; max-width:{{metrics.left-10}}px">
+    <button wx:if="{{!home}}" class="prev" bindtap="prev" aria-label="返回"><image class="back-icon" src="/assets/ui/back-{{dark?'white':'ink'}}.svg" /></button>
+    <button wx:if="{{!caption}}" class="logo" bindtap="toHome" aria-label="参赛证首页">AAIOT<view class="flash"></view></button>
+    <text wx:else class="cap">{{caption}}</text>
+    <!-- demo:start -->
+    <button wx:if="{{!plain}}" class="demo" bindtap="demo">演示数据 · {{role}} ▾</button>
+    <!-- demo:end -->
+  </view>
+</view>

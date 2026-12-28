@@ -1,0 +1,37 @@
+<view class="page">
+  <nav-head />
+  <view class="heading"><view class="title">{{game.score?'更正比分':'录入比分'}}</view><text wx:if="{{game}}" class="pill solid">{{game.label}}</text></view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="load"/>
+  <block wx:if="{{game}}">
+    <view class="ticket scoreboard">
+      <view class="between">
+        <view class="team tc" wx:for="{{game.sides}}" wx:key="id">
+          <text class="num yellow">{{item.id}}</text>
+          <view class="clamp name">{{item.title}}</view>
+          <view class="row faces center"><view class="photo" wx:for="{{item.players}}" wx:key="no" wx:for-item="player"><portrait avatar="{{player.avatar}}"/></view></view>
+          <view class="members small"><text class="clamp" wx:for="{{item.players}}" wx:key="no" wx:for-item="player">{{player.name}}</text></view>
+          <input class="score-input" value="{{scores[index]}}" type="number" data-i="{{index}}" maxlength="2" placeholder="–" placeholder-style="color:#adbbda" bindinput="input" disabled="{{saving||needsCheck}}" aria-label="{{item.id}} 终场得分" />
+          <view class="step row"><button bindtap="adjust" data-i="{{index}}" data-by="-1" disabled="{{saving||needsCheck}}">−</button>
+            <button bindtap="adjust" data-i="{{index}}" data-by="1" disabled="{{saving||needsCheck}}">＋</button></view>
+        </view>
+      </view>
+      <view class="versus num">VS</view>
+    </view>
+    <view class="hint mt" wx:if="{{game.score}}">原比分 {{game.result}}　{{game.venue}}{{game.timed?' · 限时结束':''}}</view>
+    <view class="panel inset mt">
+      <view class="h3 mb">场地</view>
+      <view class="segment">
+        <button wx:for="{{courts}}" wx:key="*this" data-i="{{index}}" class="{{index===court?'selected':''}}" disabled="{{saving||needsCheck}}" bindtap="setCourt">{{item}}</button>
+      </view>
+      <view class="between mt">
+        <view><view class="h3">限时结束</view><view class="small muted">仅在裁判确认限时结束时开启</view></view>
+        <switch checked="{{timed}}" color="#2352ff" bindchange="switchTimed" disabled="{{saving||needsCheck}}"/>
+      </view>
+    </view>
+    <view class="field mt" wx:if="{{game.score}}"><input value="{{reason}}" maxlength="100" placeholder="填写更正原因（必填）" disabled="{{saving||needsCheck}}" bindinput="inputReason"/></view>
+    <view class="alert mt" wx:if="{{notice}}">{{notice}}</view>
+    <button wx:if="{{needsCheck}}" class="secondary mt" bindtap="load">刷新并核对最新结果</button>
+    <button wx:else class="action mt-lg" bindtap="submit" disabled="{{saving}}" loading="{{saving}}">{{game.score?'预览更正影响':'核对终场比分'}}</button>
+    <button class="nav-link mt-sm" bindtap="back">返回</button>
+  </block>
+</view>

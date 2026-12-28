@@ -1,0 +1,63 @@
+<view class="page">
+  <nav-head />
+  <view class="heading"><view class="title">赛务控制台</view><button class="nav-link" bindtap="refresh"><image class="icon" src="/assets/ui/refresh-blue.svg"/> 刷新</button></view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="refresh"/>
+  <view class="alert mb" wx:if="{{offline||notice}}">{{offline?offline+' · '+time:notice}}</view>
+  <block wx:if="{{v}}">
+    <view class="ticket inset mb">
+      <view class="between"><view class="sport yellow">{{status}}</view><view class="bold"><text class="num">{{v.completed}}</text> / 16 场</view></view>
+      <view class="track"><view style="width:{{progress}}%"></view></view>
+      <view class="small between"><text class="flex ellipsis">{{b.title}}</text><text>　更新于 {{time}}</text></view>
+    </view>
+    <block wx:if="{{b.phase==='PAIRED'}}">
+      <view class="between mb"><view class="section">开赛前核对</view><button class="nav-link" data-to="codes" bindtap="go">发码与认领 ›</button></view>
+      <view class="hint mb">请 12 队同时各盲抽 1 张实物技能卡，不放回。两场小组赛沿用同一张，每队每场最多用 1 次。</view>
+      <view class="panel roster">
+        <view class="row team" wx:for="{{v.teams}}" wx:key="teamId">
+          <text class="num blue">{{item.teamId}}</text><text class="clamp bold">{{item.title}}</text>
+          <text class="flex small muted">{{item.membersLabel}}</text>
+        </view>
+      </view>
+      <button class="action mt-lg" disabled="{{busy || !!offline}}" loading="{{busy}}" bindtap="start">锁定队名，开始小组赛</button>
+    </block>
+    <block wx:else>
+      <view wx:if="{{b.phase==='GROUP' && pending.length}}" class="panel inset mb">
+        <view class="h3">三队净胜分相同</view>
+        <button class="secondary mt-sm" wx:for="{{pending}}" wx:key="*this" data-group="{{item}}" bindtap="rank" disabled="{{!!offline}}">录入 {{item}} 组现场裁决</button>
+      </view>
+      <view wx:if="{{b.phase==='GROUP' && b.preview}}" class="positive mb">
+        <view class="h3">12 场小组赛已全部核定</view>
+        <button class="secondary mt-sm" bindtap="rank" disabled="{{!!offline}}">核对四强与 8 队线下资格</button>
+      </view>
+      <view wx:if="{{b.phase==='SEMI'}}" class="hint mb">收齐全部 12 张技能卡，重新洗匀。四强各盲抽 1 张，半决赛和名次赛沿用新卡。</view>
+      <view wx:if="{{b.phase==='MEDALS'}}" class="hint mb">决赛和季军赛可同时进行，按任意顺序录入终场比分。沿用半决赛的卡。</view>
+      <view class="panel inset mb" wx:if="{{v.placements.length}}">
+        <view class="section">最终排名</view>
+        <view class="row team" wx:for="{{v.placements}}" wx:key="teamId">
+          <text class="bold">{{item.rank}}</text><text class="num blue">{{item.teamId}}</text><text class="flex bold">{{item.title}}</text>
+        </view>
+      </view>
+      <view class="segment">
+        <button wx:for="{{groups}}" wx:key="*this" data-i="{{index}}" class="{{selected===index?'selected':''}}" bindtap="select">{{item}} 组</button>
+        <button data-i="4" class="{{selected===4?'selected':''}}" bindtap="select">淘汰赛</button>
+      </view>
+      <block wx:for="{{v.games}}" wx:key="id">
+        <view wx:if="{{(selected===4 && !item.group)||(selected!==4 && item.group===groups[selected])}}" class="panel inset mt game">
+          <view class="between small muted"><text>{{item.id}} · {{item.label}}</text><text>{{item.venue}}{{item.timed?' · 限时':''}}</text></view>
+          <view class="between matchup">
+            <view class="flex tc"><text class="num blue">{{item.sides[0].id}}</text><view class="clamp">{{item.sides[0].title}}</view></view>
+            <view class="result num {{item.score?'blue':'muted'}}">{{item.result}}</view>
+            <view class="flex tc"><text class="num blue">{{item.sides[1].id}}</text><view class="clamp">{{item.sides[1].title}}</view></view>
+          </view>
+          <button class="{{item.score?'ghost':'secondary'}}" disabled="{{!!offline || (!item.canScore && !item.score)}}" bindtap="score" data-id="{{item.id}}">{{item.score?'已完赛 · 查看或更正':item.canScore?'录入终场比分':'等待上游赛果'}}</button>
+        </view>
+      </block>
+      <button class="line-btn mt" wx:if="{{b.qualifiers}}" bindtap="rank">核对四强及线下抽奖资格</button>
+    </block>
+    <view class="between mt links">
+      <button class="nav-link" data-to="board" bindtap="go">全场对战图</button>
+      <button class="nav-link" data-to="audit" bindtap="go">操作记录</button>
+      <button class="nav-link" data-to="codes" bindtap="go">邀请码管理</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,111 @@
+<template name="fixings">
+  <view class="fixtures">
+    <image class="washi" src="/book/paper/{{card.tape}}.png" aria-hidden="true"/>
+    <image class="clip" src="/book/paper/clip.svg" aria-hidden="true"/>
+    <view class="serial digits">{{card.number}}</view>
+    <view class="target pen">
+      <image class="fill" src="/book/paper/ivory.png" aria-hidden="true"/>
+      <text>{{card.category}} / {{card.targetLabel}}</text>
+    </view>
+    <view class="corner"></view>
+  </view>
+</template>
+<view class="page journal detail {{quiet?'quiet':''}}">
+  <nav-head caption="技能图鉴" plain/>
+  <view class="count digits">{{card.number}} / {{ruler.length}}</view>
+  <view class="ruler">
+    <button wx:for="{{ruler}}" wx:key="number" class="{{item.number===card.number?'on':''}}"
+        data-i="{{index}}" bindtap="jump" hover-class="tap-down" aria-label="{{item.number}} {{item.name}}"
+        aria-pressed="{{item.number===card.number}}"><view></view></button>
+  </view>
+  <view wx:if="{{watching}}" class="stage film-stage">
+    <skill-film wx:for="{{stack}}" wx:key="id" class="film-unit" number="{{item.number}}" quiet="{{quiet}}" bindclose="closeFilm"/>
+  </view>
+  <view wx:else class="stage {{motion}} {{drag?'dragging':''}}" bindtouchstart="startMove" bindtouchmove="move" bindtouchend="endMove"
+      bindtouchcancel="cancelMove" bindtap="turn" aria-role="button"
+      aria-label="{{card.number}} {{card.name}}，{{card.category}}，{{card.targetLabel}}。{{back?'动作要点，'+card.notes[0]+'。'+card.notes[1]+'。'+card.notes[2]+'。点按返回正面':card.rule+'点按翻面看动作要点'}}">
+    <image class="fill backing" src="/book/paper/kraft.png" aria-hidden="true"/>
+    <view wx:for="{{stack}}" wx:key="id" wx:for-item="card" wx:for-index="pos"
+        class="leaf {{pos===stack.length-1?'current':preview?'beneath':'leaving'}} {{(pos===stack.length-1?back:oldBack)?'flipped':''}}"
+        aria-hidden="{{pos!==stack.length-1}}" style="{{pos===stack.length-1?drag:release}}">
+      <view class="grip {{pos===stack.length-1 && drag?'pulling':''}}">
+        <view class="turner {{pos===stack.length-1 && curl?'peeling':''}}" style="{{pos===stack.length-1?curl:''}}">
+          <view class="face front" aria-hidden="{{back}}">
+            <image class="fill looseleaf" src="/book/paper/ivory.png" aria-hidden="true"/>
+            <view class="holes"></view>
+            <view class="art">
+              <image class="fill scrap" src="/book/paper/{{card.paper}}.png" aria-hidden="true"/>
+              <view class="picture">
+                <view class="sticker">
+                  <view class="cut {{card.id}}"><image class="character" src="/book/art/{{card.id}}.jpg" aria-hidden="true"/></view>
+                </view>
+              </view>
+              <image class="sun-star" src="/book/paper/gold-star.svg" aria-hidden="true"/>
+              <image class="blue-star" src="/book/paper/star.svg" aria-hidden="true"/>
+              <image class="trail" src="/book/paper/trail.svg" aria-hidden="true"/>
+            </view>
+            <view class="writing">
+              <view class="ink-title">
+                <image class="marker" src="/book/paper/marker.png" aria-hidden="true"/>
+                <text>{{card.name}}</text>
+                <image class="rays" src="/book/paper/rays.svg" aria-hidden="true"/>
+              </view>
+              <view class="quote pen">“{{card.quote}}”<image class="squiggle" src="/book/paper/squiggle.svg" aria-hidden="true"/></view>
+              <view class="desc">{{card.rule}}</view>
+            </view>
+            <template is="fixings" data="{{card:card}}"/>
+            <view class="turn-label pen">翻面<image src="/book/paper/turn.svg" aria-hidden="true"/></view>
+          </view>
+          <view class="face back" aria-hidden="{{!back}}">
+            <image class="fill looseleaf" src="/book/paper/ivory.png" aria-hidden="true"/>
+            <view class="holes"></view>
+            <view class="ink-title">
+              <image class="marker" src="/book/paper/marker.png" aria-hidden="true"/>
+              <text>{{card.name}}</text>
+              <image class="rays" src="/book/paper/rays.svg" aria-hidden="true"/>
+            </view>
+            <view class="prop-art">
+              <image class="patch" src="/book/paper/{{card.paper}}.png" aria-hidden="true"/>
+              <image class="prop prop-{{card.paper}}" src="/book/paper/prop-{{card.number}}.png" mode="aspectFit" aria-hidden="true"/>
+              <image class="sun-star" src="/book/paper/gold-star.svg" aria-hidden="true"/>
+              <image class="blue-star" src="/book/paper/star.svg" aria-hidden="true"/>
+            </view>
+            <view class="playbook">
+              <view class="subtitle pen">动作要点<image class="squiggle" src="/book/paper/squiggle.svg" aria-hidden="true"/></view>
+              <view wx:for="{{card.notes}}" wx:key="*this" class="cue pen">
+                <text class="digits">{{index+1}}</text>{{item}}
+              </view>
+            </view>
+            <template is="fixings" data="{{card:card}}"/>
+            <view class="turn-label pen">正面<image src="/book/paper/turn.svg" aria-hidden="true"/></view>
+          </view>
+        </view>
+        <button wx:if="{{hasFilms || card.film.topic}}" class="watch pen" catchtap="watch" hover-class="watch-down"
+            aria-label="{{hasFilms?'看'+card.film.duration+'秒演示':''}}{{card.film.topic?'战术图解':''}}">
+          <view class="watch-print">
+            <image class="fill" src="/book/paper/solid.png" aria-hidden="true"/>
+            <image wx:if="{{hasFilms}}" class="watch-icon" src="/assets/ui/play.svg" aria-hidden="true"/>
+            <text>{{hasFilms?'看演示':'战术图解'}}</text>
+            <text wx:if="{{hasFilms}}" class="length">{{card.film.duration}}秒</text>
+          </view>
+          <view wx:if="{{hasFilms && card.film.topic}}" class="map-note">
+            <image class="marker" src="/book/paper/marker.png" aria-hidden="true"/>
+            <text>含战术图解</text>
+          </view>
+        </button>
+        <view class="turn-grab" data-corner="1" catchtouchmove="move" aria-hidden="true"></view>
+      </view>
+    </view>
+  </view>
+  <view class="tips"><view>{{detailTitle}}</view><view>{{detailFooter}}</view></view>
+  <view class="controls">
+    <button class="pen" data-by="-1" bindtap="change" hover-class="tap-down">
+      <image class="fill" src="/book/paper/outline.png" aria-hidden="true"/>
+      <image class="arrow left" src="/book/paper/arrow.svg" aria-hidden="true"/><text>上一张</text>
+    </button>
+    <button class="pen" data-by="1" bindtap="change" hover-class="tap-down">
+      <image class="fill" src="/book/paper/solid.png" aria-hidden="true"/>
+      <text>下一张</text><image class="arrow" src="/book/paper/arrow.svg" aria-hidden="true"/>
+    </button>
+  </view>
+</view>

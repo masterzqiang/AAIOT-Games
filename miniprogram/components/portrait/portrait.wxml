@@ -1,0 +1,2 @@
+<image class="face {{square?'square':''}}" wx:if="{{avatar && !failed}}" mode="aspectFill" src="/assets/avatars/{{avatar}}.jpg" binderror="error" aria-label="{{label||'选手头像'}}" />
+<view wx:else class="face placeholder {{square?'square':''}}"><image class="user-icon" src="/assets/ui/user.svg" /></view>

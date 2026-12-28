@@ -1,0 +1,39 @@
+.sheet {
+  color: #102154;
+}
+.close {
+  font-size: 50rpx;
+  color: #536387;
+  min-width: 44px;
+  height: 44px;
+}
+.opponent {
+  padding: 18rpx 10rpx;
+}
+.opponent + .opponent {
+  border-left: 1px solid #d9e3f6;
+}
+.opponent .pill {
+  display: inline-flex;
+  margin-bottom: 10rpx;
+}
+.person {
+  gap: 18rpx;
+  text-align: left;
+  margin: 24rpx 12rpx 0;
+}
+.photo {
+  width: 84rpx;
+  height: 84rpx;
+}
+.score {
+  background: #f1f6ff;
+  border-radius: 22rpx;
+  color: #536387;
+  padding: 20rpx;
+  gap: 42rpx;
+  font-size: 49rpx;
+}
+.score .num {
+  font-size: 70rpx;
+}

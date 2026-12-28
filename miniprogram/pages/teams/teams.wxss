@@ -1,0 +1,81 @@
+.heading {
+  padding-bottom: 19rpx;
+}
+.heading .title:after {
+  display: none;
+}
+.heading .num {
+  font-size: 60rpx;
+}
+.legend {
+  padding: 0 17rpx 14rpx;
+  font-size: 24rpx;
+}
+.legend text:first-child {
+  width: 187rpx;
+}
+.legend text:nth-child(2) {
+  width: 224rpx;
+}
+.lineup {
+  margin: 0 -9rpx;
+  padding: 7rpx;
+}
+.pair {
+  position: relative;
+  padding: 10rpx 14rpx;
+  min-height: max(86rpx, 44px);
+  font-size: 25rpx;
+  line-height: 1.4;
+}
+.pair.end:not(:last-child) {
+  border-bottom: 2rpx solid #d4dff1;
+}
+.pair > .num {
+  font-size: 31rpx;
+  width: 54rpx;
+}
+.faces {
+  width: 128rpx;
+}
+.photo {
+  width: 62rpx;
+  height: 62rpx;
+  border: 2rpx solid white;
+  border-radius: 50%;
+}
+.photo + .photo {
+  margin-left: -17rpx;
+}
+.mine {
+  background: #ffdf35;
+  border-radius: 18rpx;
+}
+.team {
+  width: 222rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  padding-right: 9rpx;
+  gap: 8rpx;
+}
+.players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rpx;
+  font-size: 24rpx;
+}
+.me {
+  min-width: 40rpx;
+  font-size: 21rpx;
+  font-weight: 800;
+  background: #2352ff;
+  color: #fff;
+  border-radius: 14rpx;
+  position: relative;
+  line-height: 36rpx;
+}
+.me::before {
+  position: absolute;
+  content: "";
+  inset: -22rpx;
+}

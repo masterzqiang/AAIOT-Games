@@ -1,0 +1,4 @@
+<view class="state" wx:if="{{loading||error}}">
+  <block wx:if="{{loading}}"><view class="ball"></view><text>正在加载…</text></block>
+  <block wx:else><text class="tip">{{error}}</text><view class="center gap mt"><button class="ghost" bindtap="home">回到首页</button><button class="secondary" bindtap="again">重试</button></view></block>
+</view>

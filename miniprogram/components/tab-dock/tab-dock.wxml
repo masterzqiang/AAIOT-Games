@@ -1,0 +1,4 @@
+<view class="dock {{active==='book'?'book-dock':''}}"><button wx:for="{{items}}" wx:key="key" class="dock-tab {{active===item.key?'active':''}}" bindtap="choose" data-key="{{item.key}}" aria-label="{{item.title}}">
+  <view class="symbol"><image class="dock-icon" src="/assets/ui/{{item.icon}}-{{active===item.key?'on':'off'}}.svg" /></view>
+  <text>{{item.title}}</text>
+</button></view>

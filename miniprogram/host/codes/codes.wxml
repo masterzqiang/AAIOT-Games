@@ -1,0 +1,46 @@
+<view class="page">
+  <nav-head/>
+  <view class="heading"><view class="title">邀请码管理</view><button class="nav-link" bindtap="load">刷新</button></view>
+  <ui-state error="{{error}}" loading="{{loading}}" bind:again="load"/>
+  <block wx:if="{{h}}">
+    <view class="ticket inset">
+      <view class="between"><text class="h3">参赛证认领</text><view><text class="num yellow">{{claimed}}</text> / 24 人</view></view>
+      <view class="small mt-sm">每人一码，请逐人私发。邀请码只在生成时显示一次。</view>
+    </view>
+    <view class="field mt"><input placeholder="按姓名或参赛号查找" value="{{search}}" bindinput="input" /></view>
+    <view class="segment mt">
+      <button class="{{filter==='all'?'selected':''}}" data-filter="all" bindtap="choose">全部</button>
+      <button class="{{filter==='wait'?'selected':''}}" data-filter="wait" bindtap="choose">未认领 {{24-claimed}}</button>
+      <button class="{{filter==='claim'?'selected':''}}" data-filter="claim" bindtap="choose">已认领 {{claimed}}</button>
+    </view>
+    <view wx:if="{{notice}}" class="alert mt">{{notice}}</view>
+    <view class="panel mt list">
+      <view class="row gap person" wx:for="{{people}}" wx:key="no">
+        <view class="pic"><portrait avatar="{{item.avatar}}"/></view>
+        <view class="flex"><view class="clamp bold">{{item.no}}　{{item.name}}</view>
+          <text class="small {{item.state==='CLAIMED'?'green':'muted'}}">{{labels[item.state]}}</text></view>
+        <button bindtap="issue" class="{{item.state==='CLAIMED'?'nav-link muted':item.state==='NONE'?'secondary':'ghost'}}"
+          data-i="{{index}}" disabled="{{busy}}">{{item.state==='CLAIMED'?'核验重绑':item.state==='NONE'?'发码':'重发'}}</button>
+      </view>
+      <view wx:if="{{!people.length}}" class="muted tc inset">没有符合条件的选手</view>
+    </view>
+  </block>
+</view>
+<view wx:if="{{selected}}" class="overlay" catchtouchmove="stay">
+  <view class="sheet">
+    <view class="section">{{issued?'仅私发给本人':'人工核验重绑'}}</view>
+    <view class="h2 mt clamp">{{selected.no}} 号　{{selected.name}}</view>
+    <block wx:if="{{issued}}">
+      <view class="code tc">{{issued.code}}</view>
+      <view class="hint">有效至 {{expiration}}（北京时间）。关闭后无法再次查看，丢失需重发。</view>
+      <button class="secondary mt" bindtap="copy">复制邀请码</button>
+    </block>
+    <block wx:else>
+      <view class="alert mt">请先现场核实选手身份。原绑定和偏好将清除，搭档与赛果不变。</view>
+      <view class="field mt"><input value="{{reason}}" placeholder="核验原因（必填）" maxlength="100" bindinput="reason" /></view>
+      <view class="alert mt" wx:if="{{modalError}}">{{modalError}}</view>
+      <button class="secondary mt" loading="{{busy}}" disabled="{{busy}}" bindtap="rebind">核实后解除绑定</button>
+    </block>
+    <button class="nav-link mt" bindtap="clear">{{issued?'已记下，关闭':'取消'}}</button>
+  </view>
+</view>

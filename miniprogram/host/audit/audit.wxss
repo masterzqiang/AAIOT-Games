@@ -1,0 +1,20 @@
+.records {
+  padding: 0 26rpx;
+}
+.records:empty:before {
+  content: "本页暂无记录";
+  display: block;
+  padding: 32rpx;
+  text-align: center;
+  color: #536387;
+}
+.record {
+  padding: 24rpx 0;
+  word-break: break-all;
+}
+.record + .record {
+  border-top: 1px solid #d9e3f6;
+}
+.segment button[disabled] {
+  opacity: 1;
+}

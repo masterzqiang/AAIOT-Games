@@ -1,0 +1,80 @@
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 88;
+  background: white;
+  border-top: 1px solid #d9e3f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 14rpx 0 calc(16rpx + env(safe-area-inset-bottom));
+}
+.dock-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7rpx;
+  color: #536387;
+  width: 25%;
+  font-size: 25rpx;
+  line-height: 1.35;
+  padding: 2rpx 0;
+}
+.symbol {
+  width: 100rpx;
+  height: 58rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 34rpx;
+}
+.symbol .dock-icon {
+  width: 39rpx;
+  height: 39rpx;
+}
+.active {
+  color: #2352ff;
+  font-weight: 800;
+}
+.active .symbol {
+  background: #e5eeff;
+}
+.active .symbol:after {
+  content: "";
+  position: absolute;
+  right: 13rpx;
+  top: 0;
+  height: 15rpx;
+  width: 15rpx;
+  border-radius: 50%;
+  background: #ffdf35;
+}
+.book-dock {
+  background: #fffaf2;
+  border-top-color: #dfd9cd;
+  padding-top: 12rpx;
+}
+.book-dock .dock-tab {
+  color: #32415f;
+}
+.book-dock .active {
+  color: #103bba;
+}
+.book-dock .active .symbol {
+  background: transparent;
+}
+.book-dock .active .symbol::after {
+  inset: 2rpx 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: #ffdf58;
+  transform: rotate(-5deg);
+  clip-path: polygon(5% 25%,14% 19%,10% 14%,33% 12%,39% 4%,75% 7%,93% 0,91% 12%,100% 16%,95% 47%,100% 56%,95% 73%,97% 82%,87% 83%,88% 92%,52% 88%,24% 100%,26% 92%,5% 95%,9% 84%,0 85%,3% 60%,0 40%);
+}
+.book-dock .symbol .dock-icon {
+  z-index: 1;
+}

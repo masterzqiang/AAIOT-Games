@@ -1,0 +1,13 @@
+.role-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+.choice {
+  width: 100%;
+  min-height: max(90rpx, 44px);
+  font-weight: 650;
+}
+.choice + .choice {
+  border-top: 1px solid #d9e3f6;
+}

@@ -1,0 +1,60 @@
+<view class="page">
+  <nav-head />
+  <view class="heading"><view class="title">{{group?'同分裁决':'核对出线'}}</view><button class="nav-link" bindtap="load">刷新</button></view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="load"/>
+  <block wx:if="{{b && group}}">
+    <view class="ticket inset">
+      <view class="h2 yellow">{{group}} 组 · 三队净胜分相同</view>
+      <view class="mt-sm">各队从右区发一球，合法落点离对角发球区前内角近者优先。并列重发，仍相同才现场抽签。</view>
+    </view>
+    <view class="h3 mt-lg mb">现场裁决依据</view>
+    <view class="segment">
+      <button class="{{method==='SERVICE'?'selected':''}}" data-method="SERVICE" bindtap="method">发球加赛</button>
+      <button class="{{method==='ONSITE_LOT'?'selected':''}}" data-method="ONSITE_LOT" bindtap="method">重发仍平后抽签</button>
+    </view>
+    <view class="between mt"><view class="h3">按第一至第三名依次点选</view><button class="nav-link" bindtap="reset">重填</button></view>
+    <view class="row order gap">
+      <view class="flex tc panel inset" wx:for="{{numbers}}" wx:key="*this">
+        <view class="muted small">第 {{item}} 名</view><text class="num blue">{{order[index]||'–'}}</text>
+      </view>
+    </view>
+    <view class="panel inset mt">
+      <button class="row candidate gap" data-id="{{item.teamId}}" wx:for="{{candidates}}" wx:key="teamId" bindtap="pick">
+        <text class="num blue">{{item.teamId}}</text><text class="bold clamp flex">{{item.title}}</text>
+        <text class="pill solid" wx:if="{{order[0]===item.teamId||order[1]===item.teamId||order[2]===item.teamId}}">已选 · 撤销</text><text class="blue" wx:else>选择</text>
+      </button>
+    </view>
+    <view class="alert mt" wx:if="{{notice}}">{{notice}}</view>
+    <button bindtap="submit" class="action mt-lg" disabled="{{saving}}" loading="{{saving}}">确认现场名次</button>
+  </block>
+  <block wx:elif="{{b && b.preview}}">
+    <view class="ticket inset">
+      <view class="h2 yellow">{{b.qualifiers?'四强名单已锁定':'四强名单待确认'}}</view>
+      <view class="small mt-sm">A 组第一对 C 组第一，B 组第一对 D 组第一。</view>
+    </view>
+    <view class="panel inset mt">
+      <view class="row table-head"><text>组别</text><text>第一名</text><text>第二名</text><text>第三名</text></view>
+      <view class="row pool" wx:for="{{v.pools}}" wx:key="group">
+        <text class="num">{{item.group}}</text>
+        <view wx:for="{{item.rank.standings}}" wx:key="team" class="flex tc" wx:for-item="r">
+          <view class="bold">{{r.team}}</view>
+          <view class="small muted">{{r.wins}} 胜 · {{r.diff>0?'+':''}}{{r.diff}}</view>
+        </view>
+      </view>
+      <view class="small muted tc mt-sm">下方数字为胜场和净胜分</view>
+    </view>
+    <view class="section mt-lg">晋级四强 · 4 队</view>
+    <view class="grid mt">
+      <view class="panel entry" wx:for="{{v.qualified}}" wx:key="teamId"><text class="num blue">{{item.teamId}}</text><text class="clamp">{{item.title}}</text></view>
+    </view>
+    <view class="section mt-lg">现场抽奖资格 · 8 队</view>
+    <view class="grid mt">
+      <view class="panel entry" wx:for="{{v.eligible}}" wx:key="teamId"><text class="num blue">{{item.teamId}}</text><text class="clamp">{{item.title}}</text></view>
+    </view>
+    <view class="hint mt">每队一签，现场抽出 3 队获幸运搭档奖，其余 5 队获安慰奖。第四名直接获安慰奖，不参加抽签。</view>
+    <view class="alert mt" wx:if="{{notice}}">{{notice}}</view>
+    <button wx:if="{{!b.qualifiers}}" class="action mt-lg" bindtap="lock" loading="{{saving}}" disabled="{{saving}}">核对无误，锁定四强</button>
+  </block>
+  <view class="hint" wx:elif="{{b}}">请先完成 12 场小组赛，处理各组待裁决名次。</view>
+  <button class="nav-link mt" bindtap="back">返回赛务控制台</button>
+</view>

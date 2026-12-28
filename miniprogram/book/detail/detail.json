@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "skill-film": "../player/player"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "description": "AAIOT 好球搭档！羽毛球双打赛",
+  "miniprogramRoot": "miniprogram/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "AAIOT-Games",
+  "libVersion": "3.18.3",
+  "setting": {
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "enhance": true,
+    "ignoreUploadUnusedFiles": false,
+    "compileHotReLoad": true,
+    "uploadWithSourceMap": false,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "autoAudits": false,
+    "urlCheck": true,
+    "packNpmManually": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "isGameTourist": false
+}

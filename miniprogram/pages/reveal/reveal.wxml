@@ -1,0 +1,58 @@
+<view class="arena {{mode}}" style="{{timeline}}">
+  <view class="rays"></view><view class="orbit"></view><view class="court-lines"></view><view class="specks"></view>
+  <view class="arena-top"><nav-head dark /></view>
+  <ui-state wx:if="{{!lobby}}" loading="{{loading}}" error="{{error}}" bind:again="load" />
+  <button class="skip" wx:if="{{lobby && (mode==='idle'||mode==='play')}}" disabled="{{busy}}" bindtap="skip">跳过 ›</button>
+  <button class="skip" wx:if="{{lobby && (mode==='final'||mode==='fade')}}" bindtap="run">↻ 重播</button>
+  <view wx:if="{{lobby && (mode==='idle'||mode==='play')}}" class="scene intro">
+    <view class="big-title">谁是你的搭档<text>?</text><view class="bolt"></view></view>
+    <view class="lineup">
+      <view class="between lineup-head">
+        <view class="row bold"><view class="stripes blue"></view>参赛阵容</view>
+        <view class="people"><text class="num">24</text> 人　<text class="num">12</text> 队</view>
+      </view>
+      <view class="grid">
+        <view wx:for="{{lobby.avatars}}" wx:key="*this" class="face {{item===lobby.me.avatar?'self':''}} {{index===hot?'lit':index===hot-1||index===hot+1?'near':''}}">
+          <portrait avatar="{{item}}" />
+        </view>
+      </view>
+    </view>
+    <block wx:if="{{mode==='idle'}}">
+      <view class="intro-note"><view class="clamp">{{lobby.me.name}}，你的搭档就在这里。</view><view class="small mt">配对已完成，随时都能揭晓。</view></view>
+      <view class="foot">
+        <button class="action hot" loading="{{busy}}" disabled="{{busy}}" bindtap="reveal">揭晓我的搭档<view class="circle-icon"><image src="/assets/ui/play.svg" /></view></button>
+        <view class="subtext">重播不会改变配对结果</view>
+      </view>
+    </block>
+    <view class="countdown" wx:else>
+      <view class="bold"><view class="stripes yellow"></view> 搭档揭晓倒计时 <view class="stripes yellow"></view></view>
+      <view class="digits"><view wx:for="{{numbers}}" wx:key="*this" class="tick" style="animation-delay:{{index}}s"><text class="num">{{item}}</text></view></view>
+      <view class="subtext">配对已锁定，随时可以重播</view>
+    </view>
+  </view>
+  <view wx:if="{{lobby.mate && mode!=='idle'}}" class="scene result">
+    <view class="big-title ready">搭档就位<text>!</text><view class="bolt"></view></view>
+    <view class="particles"><view wx:for="{{particles}}" wx:key="id" class="confetti" style="{{item.style}}"></view></view>
+    <view class="duo">
+      <view wx:for="{{cards}}" wx:key="no" class="traveler {{index?'right':'left'}}">
+        <view class="flip">
+          <view class="card back"><view class="stripes"></view><view class="stripes yellow"></view><view class="stripes"></view></view>
+          <view class="card front">
+            <view class="photo"><portrait avatar="{{item.avatar}}" label="{{item.name}}" square /></view>
+            <view class="jersey num">{{item.no}}</view>
+            <view class="player-name {{item.name.length>4?'long':''}} clamp">{{item.name}}</view>
+            <view class="stripes" wx:if="{{item.name.length<=3}}"></view>
+          </view>
+        </view>
+      </view>
+      <view class="star">×</view>
+    </view>
+    <view class="team-stamp center"><view class="stripes yellow"></view><text class="num">{{lobby.teamId}}</text><view class="stripes yellow"></view></view>
+    <view class="meet-text clamp">{{lobby.me.name}}，快去认识{{lobby.mate.name}}吧！</view>
+    <view class="foot">
+      <button class="action hot" bindtap="meet">认识我的搭档<view class="circle-icon"><image src="/assets/ui/talk.svg" /></view></button>
+      <button class="subtext" data-to="teams" bindtap="go">查看所有队伍</button>
+    </view>
+  </view>
+  <view class="wipe" wx:if="{{mode==='play'}}"></view>
+</view>

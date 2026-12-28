@@ -1,0 +1,172 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { loadPage, tap } from './page-harness.mjs'
+
+const shelf = 'book/shelf/shelf'
+const detail = 'book/detail/detail'
+const point = (clientX, clientY) => ({ clientX, clientY })
+function drag(page, dx, dy = 0, corner = false) {
+  const start = point(255, 380)
+  const end = point(255 + dx, 380 + dy)
+  page.startMove({ target: { dataset: { corner } }, touches: [start] })
+  if (page.move) page.move({ touches: [end] })
+  return () => page.endMove({ touches: [], changedTouches: [end] })
+}
+
+test('图鉴横滑、分类轮换、返回全部和误触保护，不写入持卡数据', async () => {
+  const { page, actions, saved, wx } = await loadPage(shelf)
+  wx.getDeviceInfo = () => ({ benchmarkLevel: 5 })
+  page.onLoad()
+  assert.ok(page.data.quiet)
+  drag(page, -114, 15)()
+  assert.equal(page.data.items[0].number, '07')
+  page.flip(tap(0, { no: '07' }))
+  assert.equal(actions.length, 0)
+  drag(page, 65, 150)()
+  assert.ok(page.data.end)
+  drag(page, 80)()
+  assert.equal(page.data.items[0].number, '01')
+  page.filter(tap(1))
+  drag(page, 79)()
+  assert.equal(page.data.items[0].category, '特训')
+  drag(page, -80)()
+  assert.equal(page.data.selected, 1)
+  drag(page, 1, 2)()
+  page.flip(tap(0, { no: '01' }))
+  page.flip(tap(1, { no: '02' }))
+  assert.deepEqual(actions, [{ action: 'navigate', url: '/book/detail/detail?n=01' }])
+  page.onHide()
+  page.onShow()
+  assert.equal(page.data.opening, '')
+  assert.equal(page.data.selected, 1)
+  page.change()
+  assert.equal(page.data.selected, 0)
+  assert.equal(page.data.items.length, 6)
+  assert.deepEqual(saved, {})
+  page.onUnload()
+})
+
+test('图鉴使用原图，十二张卡的正面、纸张、胶带、背面要点及道具一一对应', async () => {
+  const { page } = await loadPage(detail)
+  const { page: book } = await loadPage(shelf)
+  const { cards } = JSON.parse(readFileSync('examples/data/skills.json', 'utf8'))
+  const masks = readFileSync('miniprogram/book/diecut.wxss', 'utf8')
+  const props = new Set()
+  for (let i = 1; i <= 4; i++) {
+    book.filter(tap(i))
+    for (const memo of book.data.items) {
+      const source = cards.find(card => card.id === memo.id)
+      assert.equal(memo.phrases.join(''), '“' + source.quote + '”')
+    }
+  }
+  book.onUnload()
+  for (const c of cards) {
+    page.onLoad({ n: c.number })
+    const { card } = page.data
+    assert.equal(card.id, c.id)
+    assert.equal(card.rule, c.rule)
+    assert.equal(card.notes.length, 3)
+    assert.ok(card.notes.every(line => line.trim() && line.length <= 13))
+    assert.ok(masks.includes('.' + c.id + ' {'))
+    const prop = 'prop-' + c.number
+    for (const name of [card.paper, card.tape, prop]) {
+      assert.ok(existsSync('miniprogram/book/paper/' + name + '.png'), name)
+    }
+    props.add(prop)
+  }
+  assert.equal(props.size, 12)
+  page.onLoad({ n: 'bad-link' })
+  assert.equal(page.data.card.number, '01')
+  page.onUnload()
+})
+
+test('详情折角可跟手翻面、反向复原、短拖回弹，横滑提前预览下一张，松手复位正面', async () => {
+  const { page } = await loadPage(detail)
+  page.onLoad({ n: '12' })
+  const cancel = drag(page, -32, -2, true)
+  assert.match(page.data.curl, /rotateY/)
+  cancel()
+  assert.equal(page.data.curl, '')
+  assert.equal(page.data.back, false)
+  drag(page, -93, -32, true)()
+  assert.equal(page.data.back, true)
+  page.turn()
+  assert.equal(page.data.back, true, '拖动释放后紧接的 tap 不能重复翻面')
+  drag(page, -130, -18, true)()
+  assert.equal(page.data.back, false)
+  drag(page, 0)()
+  page.turn()
+  assert.equal(page.data.back, true)
+  const release = drag(page, -135)
+  assert.deepEqual(page.data.stack.map(c => c.number), ['01', '12'])
+  assert.ok(page.data.drag && page.data.preview)
+  release()
+  assert.equal(page.data.back, false)
+  assert.equal(page.data.oldBack, true)
+  assert.equal(page.data.index, 0)
+  assert.equal(page.data.preview, false)
+  assert.deepEqual(page.data.stack.map(c => c.number), ['12', '01'])
+  drag(page, 95)()
+  assert.equal(page.data.index, 11)
+  page.settle()
+  assert.equal(page.data.stack.length, 1)
+  page.onUnload()
+})
+
+test('详情竖滑、多指、取消和后台不误切，连点、刻度跳转至多保留两页', async () => {
+  const { page, saved } = await loadPage(detail)
+  page.onLoad({ n: '04' })
+  drag(page, 57, 130)()
+  assert.equal(page.data.index, 3)
+  drag(page, 72)
+  page.move({ touches: [point(177, 30), point(80, 10)] })
+  page.endMove({ touches: [], changedTouches: [point(10, 380)] })
+  assert.equal(page.data.index, 3)
+  assert.equal(page.data.drag, '')
+  for (let n = 0; n < 19; n++) {
+    page.change(tap(0, { by: 1 }))
+    assert.equal(page.data.index, (4 + n) % 12)
+    assert.equal(page.data.stack.length, 2)
+  }
+  page.jump(tap(7))
+  assert.equal(page.data.card.number, '08')
+  drag(page, 50)
+  page.onHide()
+  assert.deepEqual(page.data.stack, [page.data.card])
+  assert.equal(page.data.drag, '')
+  assert.equal(page.data.preview, false)
+  assert.deepEqual(saved, {})
+  page.onUnload()
+})
+
+test('短拖回弹中再次拖住同一张卡，上次的定时器不能收走正在预览的底页', async () => {
+  const { page } = await loadPage(detail)
+  page.onLoad({ n: '01' })
+  drag(page, -16)()
+  const release = drag(page, -122)
+  await new Promise(resolve => setTimeout(resolve, 420))
+  assert.equal(page.data.preview, true)
+  assert.deepEqual(page.data.stack.map(c => c.number), ['02', '01'])
+  release()
+  assert.equal(page.data.card.number, '02')
+  page.onUnload()
+})
+
+test('低性能设备保留折角翻面与横滑换卡，不逐帧发送位移或保留底页', async () => {
+  const { page, wx } = await loadPage(detail)
+  wx.getDeviceInfo = () => ({ benchmarkLevel: 5 })
+  page.onLoad({ n: '01' })
+  const releaseCorner = drag(page, -122, -20, true)
+  assert.equal(page.data.curl, '')
+  releaseCorner()
+  assert.equal(page.data.back, true)
+  const releasePage = drag(page, 125)
+  assert.equal(page.data.drag, '')
+  assert.equal(page.data.preview, false)
+  releasePage()
+  assert.equal(page.data.card.number, '12')
+  assert.equal(page.data.back, false)
+  assert.deepEqual(page.data.stack, [page.data.card])
+  page.onUnload()
+})

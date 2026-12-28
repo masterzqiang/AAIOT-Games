@@ -1,0 +1,24 @@
+<view wx:if="{{game}}" class="overlay" bindtap="close" catchtouchmove="stay">
+  <view class="sheet" catchtap="stay">
+    <view class="between"><view class="section">{{game.label}}</view><button class="close" bindtap="close" aria-label="关闭">×</button></view>
+    <view class="small muted mt-sm">{{game.id}}　/　{{game.venue}} {{game.timed?'　·　限时结束':''}}</view>
+    <view class="row mt">
+      <view wx:for="{{game.sides}}" wx:key="source" class="opponent flex tc">
+        <view class="pill {{item.mine?'gold':'solid'}}">{{item.id||'待定'}}{{item.mine?' · 我':''}}</view>
+        <view class="clamp h3">{{item.title}}</view>
+        <view class="row person" wx:for="{{item.players}}" wx:for-item="p" wx:key="no">
+          <view class="photo"><portrait avatar="{{p.avatar}}" /></view>
+          <view class="flex"><view class="bold clamp">{{p.name}}</view><view class="small muted">{{p.no}} 号</view></view>
+        </view>
+        <view wx:if="{{item.id && !game.group}}" class="small muted mt-sm">{{item.source}}</view>
+      </view>
+    </view>
+    <view class="score center mt">
+      <block wx:if="{{game.score}}"><text class="num {{game.sides[0].winner?'blue':''}}">{{game.score[0]}}</text><text>:</text><text class="num {{game.sides[1].winner?'blue':''}}">{{game.score[1]}}</text></block>
+      <text wx:else class="num blue">VS</text>
+    </view>
+    <view wx:if="{{game.score}}" class="tc bold mt-sm">{{game.sides[0].winner?game.sides[0].title:game.sides[1].title}} 获胜</view>
+    <button wx:if="{{admin && (game.canScore||game.score)}}" class="secondary mt" bindtap="score">{{game.score?'更正此场比分':'录入终场比分'}}</button>
+    <button wx:else class="ghost mt" bindtap="close">返回对战图</button>
+  </view>
+</view>

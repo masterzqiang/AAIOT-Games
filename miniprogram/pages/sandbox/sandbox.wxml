@@ -1,0 +1,18 @@
+<view class="page">
+  <nav-head plain />
+  <view class="heading"><view class="title">演示数据</view></view>
+  <view class="ticket inset">
+    <view class="h2 yellow">切换本机身份</view>
+    <view class="small mt-sm">{{inSample?'使用示例名单，07 和 16 是搭档。访客可凭新码认领其他号码。':'新建赛事需先领码认领。下方编号只标识本机账号，与新名单中的参赛号无关。'}}</view>
+  </view>
+  <view class="role-list mt">
+    <button wx:for="{{roles}}" wx:key="key" class="{{current===item.key?'secondary':'line-btn'}}" bindtap="change" data-role="{{item.key}}">{{item.label}}</button>
+  </view>
+  <view class="section mt-lg">重置到指定进度</view>
+  <view class="muted small mt-sm">以下操作会清空本机演示数据。仅限使用虚构名单。</view>
+  <view class="panel inset mt">
+    <button class="between choice" wx:for="{{states}}" wx:key="n" data-count="{{item.n}}" bindtap="reset">
+      <text class="{{item.n<0?'coral':''}}">{{item.label}}</text><image class="icon" src="/assets/ui/next-ink.svg"/>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "baseline": {
+    "width": 390,
+    "height": 844,
+    "scale": 2,
+    "rpxWidth": 750
+  },
+  "color": {
+    "primary": "#2352FF",
+    "deep": "#1036C5",
+    "ink": "#102154",
+    "paper": "#FFFFFF",
+    "background": "#F1F6FF",
+    "accent": "#FFDF35",
+    "pop": "#FF594F",
+    "muted": "#536387",
+    "line": "#D9E3F6",
+    "successInk": "#007D6D",
+    "winner": "#2352FF",
+    "loser": "#536387"
+  },
+  "typePx": {
+    "display": 35,
+    "section": 20,
+    "team": 16,
+    "action": 18,
+    "body": 15,
+    "caption": 13
+  },
+  "sizesPx": {
+    "gutter": 18,
+    "cardRadius": 16,
+    "compactRadius": 10,
+    "gridGap": 12,
+    "hitAreaMin": 44
+  },
+  "revealMs": {
+    "start": 0,
+    "countdown": 3000,
+    "wipeStart": 2660,
+    "cardsStart": 3000,
+    "flipDuration": 570,
+    "confettiStart": 3320,
+    "badgeStart": 3660,
+    "footerStart": 3980,
+    "resultStable": 4880,
+    "clipEnd": 5600
+  },
+  "fontHint": "中文使用系统黑体，标题加粗并轻微右倾。数字使用紧凑的粗斜体。视觉参数按参考画板逻辑像素标注，热区按设备实际逻辑像素保证下限。"
+}

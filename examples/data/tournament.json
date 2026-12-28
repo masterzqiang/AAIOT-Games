@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "purpose": "模拟数据，仅供联调和回归测试。每场两队与比分都按左、右顺序读取。队号固定，不代表小组名次。组间场次互相独立，数组顺序不代表上场时间。",
+  "teams": {
+    "A1": "羽过天晴", "A2": "全力扣杀", "A3": "风起羽行",
+    "B1": "拍案叫绝", "B2": "拒绝内卷", "B3": "摸鱼高手",
+    "C1": "球你别扣", "C2": "先声夺人", "C3": "早点下班",
+    "D1": "发球随缘", "D2": "稳住能赢", "D3": "一拍即合"
+  },
+  "matches": [
+    {"id":"G-A-1","teams":["A1","A2"],"score":[11,8],"winner":"A1"},
+    {"id":"G-A-2","teams":["A2","A3"],"score":[11,6],"winner":"A2"},
+    {"id":"G-A-3","teams":["A3","A1"],"score":[9,11],"winner":"A1"},
+    {"id":"G-B-1","teams":["B1","B2"],"score":[11,8],"winner":"B1"},
+    {"id":"G-B-2","teams":["B2","B3"],"score":[11,4],"winner":"B2"},
+    {"id":"G-B-3","teams":["B3","B1"],"score":[11,9],"winner":"B3"},
+    {"id":"G-C-1","teams":["C1","C2"],"score":[4,11],"winner":"C2"},
+    {"id":"G-C-2","teams":["C2","C3"],"score":[6,11],"winner":"C3"},
+    {"id":"G-C-3","teams":["C3","C1"],"score":[11,9],"winner":"C3"},
+    {"id":"G-D-1","teams":["D1","D2"],"score":[11,4],"winner":"D1"},
+    {"id":"G-D-2","teams":["D2","D3"],"score":[11,8],"winner":"D2"},
+    {"id":"G-D-3","teams":["D3","D1"],"score":[11,6],"winner":"D3"},
+    {"id":"SF-1","teams":["A1","C3"],"score":[8,11],"winner":"C3"},
+    {"id":"SF-2","teams":["B2","D3"],"score":[11,9],"winner":"B2"},
+    {"id":"F","teams":["C3","B2"],"score":[11,10],"winner":"C3"},
+    {"id":"BR","teams":["A1","D3"],"score":[7,11],"winner":"D3"}
+  ],
+  "expected": {
+    "standings": {
+      "A":[{"team":"A1","wins":2,"diff":5},{"team":"A2","wins":1,"diff":2},{"team":"A3","wins":0,"diff":-7}],
+      "B":[{"team":"B2","wins":1,"diff":4},{"team":"B1","wins":1,"diff":1},{"team":"B3","wins":1,"diff":-5}],
+      "C":[{"team":"C3","wins":2,"diff":7},{"team":"C2","wins":1,"diff":2},{"team":"C1","wins":0,"diff":-9}],
+      "D":[{"team":"D3","wins":1,"diff":2},{"team":"D1","wins":1,"diff":2},{"team":"D2","wins":1,"diff":-4}]
+    },
+    "qualifiers":{"A":"A1","B":"B2","C":"C3","D":"D3"},
+    "placements":["C3","B2","D3","A1"],
+    "drawEligible":["A2","A3","B1","B3","C1","C2","D1","D2"],
+    "directConsolation":"A1"
+  },
+  "notes": {
+    "standings":"从第一名排到第三名，wins 为小组胜场数，diff 为小组累计得分减累计失分。B 组按净胜分排序。D 组先比较净胜分，再依据 D3 直接战胜 D1，判 D3 第一。",
+    "placements":"依次是冠军、亚军、季军、第四名。第四名直接获得安慰奖。",
+    "drawEligible":"四组全部确认后只列出线下有抽奖资格的 8 队。现场按队抽出 3 队获幸运搭档奖，余下 5 队获安慰奖。无线上抽奖或中奖名单。",
+    "groupCases":"以下各例单独替换 A 组的三场比分，依次为 A1 对 A2、A2 对 A3、A3 对 A1。null 表示尚未完赛。decision 只表示组织者录入的现场排名裁决。未决时不可确认该组冠军或完整抽奖名单。",
+    "scoreCases":"检验一局终场比分。timed 为 true 表示裁判确认已按限时规则结束，平分须再打一球。"
+  },
+  "groupCases":[
+    {
+      "id":"group_incomplete",
+      "scores":[[11,5],[11,7],null],
+      "expected":{"state":"INCOMPLETE","order":null},
+      "reason":"小组赛尚未全部完成。"
+    },
+    {
+      "id":"three_way_pending",
+      "scores":[[11,9],[11,9],[11,9]],
+      "expected":{"state":"PENDING_DECISION","order":null},
+      "reason":"各胜一场且净胜分均为 0。须等待现场裁决，不能按队号、提交先后或线上随机决定。"
+    },
+    {
+      "id":"three_way_service",
+      "scores":[[11,9],[11,9],[11,9]],
+      "decision":{"method":"SERVICE","order":["A3","A1","A2"]},
+      "expected":{"state":"RANKED","order":["A3","A1","A2"]},
+      "reason":"每队从右区发一球，合法落点距对角发球区前内角近者优先，并列再发。此处给出模拟裁判录入顺序。"
+    },
+    {
+      "id":"three_way_offline_lot",
+      "scores":[[11,9],[11,9],[11,9]],
+      "decision":{"method":"ONSITE_LOT","order":["A2","A3","A1"]},
+      "expected":{"state":"RANKED","order":["A2","A3","A1"]},
+      "reason":"发球加赛并列，重发后仍相同。由裁判现场抽签决定排名，程序仅录入结果。该抽签与幸运搭档奖无关。"
+    },
+    {
+      "id":"invalid_manual_order",
+      "scores":[[11,9],[11,9],[11,9]],
+      "decision":{"method":"SERVICE","order":["A1","A1","A3"]},
+      "expected":{"state":"REJECTED","order":null},
+      "reason":"裁决中队号重复，拒绝写入，仍待有效裁决。"
+    },
+    {
+      "id":"invalid_manual_override",
+      "scores":[[11,8],[11,6],[9,11]],
+      "decision":{"method":"SERVICE","order":["A3","A2","A1"]},
+      "expected":{"state":"REJECTED","order":null},
+      "reason":"比分本可分出名次，拒绝以加赛裁决覆盖。"
+    },
+    {
+      "id":"head_to_head_for_first",
+      "scores":[[11,4],[11,8],[11,6]],
+      "expected":{"state":"RANKED","order":["A3","A1","A2"]},
+      "reason":"A3 和 A1 净胜分均为 +2，A3 在直接交锋中获胜。"
+    },
+    {
+      "id":"head_to_head_for_second",
+      "scores":[[11,6],[11,8],[11,4]],
+      "expected":{"state":"RANKED","order":["A3","A1","A2"]},
+      "reason":"A1 和 A2 净胜分均为 -2，A1 在直接交锋中获胜。"
+    }
+  ],
+  "scoreCases":[
+    {"score":[11,10],"timed":false,"valid":true},
+    {"score":[0,11],"timed":false,"valid":true},
+    {"score":[10,10],"timed":false,"valid":false},
+    {"score":[12,10],"timed":false,"valid":false},
+    {"score":[8,7],"timed":false,"valid":false},
+    {"score":[8,7],"timed":true,"valid":true},
+    {"score":[7,7],"timed":true,"valid":false},
+    {"score":[11,11],"timed":true,"valid":false},
+    {"score":[12,10],"timed":true,"valid":false},
+    {"score":[11,-1],"timed":false,"valid":false},
+    {"score":[10.5,11],"timed":false,"valid":false},
+    {"score":["11",8],"timed":false,"valid":false}
+  ]
+}

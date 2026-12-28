@@ -1,0 +1,107 @@
+/* 进场、抽页与翻面分别作用在不同的层，手指可以随时接手。 */
+.open .current {
+  animation: unpin .5s cubic-bezier(.17,.82,.22,1.08) backwards;
+}
+.open .current .front .sticker {
+  animation: stick .38s .14s backwards;
+}
+.current .front .marker {
+  transform-origin: left;
+  animation: underline .28s .25s backwards;
+}
+.current .front .squiggle { animation: underline .22s .42s backwards; }
+.current .front .rays { animation: pop-ink .2s .42s backwards; }
+.current .front .blue-star { animation: pop-ink .32s .29s backwards; }
+.current .front .sun-star { animation: pop-ink .27s .19s backwards; }
+.open .current .corner { animation: lift-corner .92s .72s 2; }
+.open .current .peeling .corner { animation: none; }
+/* 纸翻向侧面时，远离光线的一边暗下来。手动翻面时角度与明暗共用同一个进度。 */
+.flipped .turner { --depth: 1; }
+.face::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  z-index: 6;
+  inset: 1%;
+  border-radius: 4%;
+  background: linear-gradient(99deg, #47291270, #6038082e 52%, #ffecbe05 86%);
+  opacity: var(--depth, 0);
+  transition: opacity .56s cubic-bezier(.42,0,.2,1);
+}
+.back::after {
+  transform: scaleX(-1);
+  opacity: calc(1 - var(--depth, 0));
+}
+.stage .peeling,
+.peeling .face::after { transition: none; }
+.quiet .face::after { display: none; }
+.to-next .leaf { --side: 1; }
+.to-prev .leaf { --side: -1; }
+.to-next .current, .to-prev .current {
+  animation: draw-next .41s cubic-bezier(.21,.77,.27,1.06) backwards;
+}
+.leaving {
+  pointer-events: none;
+  z-index: 2;
+  animation: slip-away .32s cubic-bezier(.45,.07,.66,.49) forwards;
+}
+.beneath {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease-out;
+  transform: rotate(1deg) scale(.966);
+}
+.dragging .beneath { opacity: 1; }
+.stage.commit .current { animation: settle-in .35s cubic-bezier(.21,.77,.27,1.06) backwards; }
+.flipped .prop { animation: stamp .42s .23s; }
+.flipped .prop-mint { animation-name: seesaw; }
+.flipped .prop-rose { animation-name: ring; }
+.flipped .prop-lilac { animation-name: jump; }
+.flipped .subtitle .squiggle { animation: underline .24s .42s backwards; }
+.flipped .cue { animation: jot .22s .32s; }
+.flipped .cue:nth-child(3) { animation-delay: .39s; }
+.flipped .cue:nth-child(4) { animation-delay: .46s; }
+@keyframes unpin {
+  from { opacity: .35; transform: perspective(1600rpx) translateY(95rpx) rotate(-10deg) rotateX(15deg) scale(.78); }
+  70% { opacity: 1; transform: perspective(1600rpx) translateY(-6rpx) rotate(.4deg) rotateX(-2deg) scale(1.01); }
+  to { opacity: 1; transform: rotate(-1.65deg); }
+}
+@keyframes lift-corner {
+  45% { transform: scale(1.22) rotate(-4deg); }
+}
+@keyframes draw-next {
+  from { opacity: .45; transform: translateX(calc(var(--side) * 12%)) rotate(calc(var(--side) * 5deg)) scale(.92); }
+  65% { opacity: 1; }
+  to { transform: rotate(-1.65deg); }
+}
+@keyframes settle-in {
+  from { transform: rotate(1deg) scale(.966); }
+  to { transform: rotate(-1.65deg); }
+}
+@keyframes slip-away {
+  from { transform: rotate(-1.65deg); }
+  to { transform: translateX(calc(var(--side) * -132%)) rotate(calc(var(--side) * -17deg)) scale(.97); }
+}
+@keyframes jot {
+  from { opacity: .7; transform: translateX(-10rpx) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stamp {
+  28% { transform: rotate(-8deg) scale(1.12); }
+  72% { transform: rotate(3deg) scale(.965); }
+}
+@keyframes seesaw {
+  28% { transform: translateX(6%) rotate(9deg); }
+  68% { transform: translateX(-3%) rotate(-4deg); }
+}
+@keyframes ring {
+  20%, 60% { transform: rotate(-9deg); }
+  40%, 80% { transform: rotate(7deg); }
+}
+@keyframes jump {
+  25% { transform: translateY(-11%) rotate(5deg); }
+  60% { transform: translateY(2%) scale(1.04,.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaving, .face::after { display: none; }
+}

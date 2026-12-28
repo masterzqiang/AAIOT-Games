@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "ruleTabs": [
+    {
+      "tab": "赛制",
+      "title": "小组第一晋级",
+      "subtitle": "12 支队伍  ·  2 片场地  ·  16 场比赛",
+      "sections": [
+        {
+          "title": "小组循环",
+          "text": "每组 3 队，两两交手。每队打 2 场，各组第一进入半决赛。"
+        },
+        {
+          "title": "四强淘汰赛",
+          "text": "A 组第一对 C 组第一，B 组第一对 D 组第一。胜者争冠军，负者争季军。"
+        },
+        {
+          "title": "现场抽奖",
+          "text": "小组赛后，未晋级的 8 队现场抽签。抽出 3 队获幸运搭档奖，另 5 队获安慰奖。"
+        },
+        {
+          "title": "第四名",
+          "text": "季军赛负者直接获得安慰奖，不参加抽奖。每位队员各领一份奖品。"
+        }
+      ]
+    },
+    {
+      "tab": "计分",
+      "title": "一局抢 11 分",
+      "subtitle": "10 平后，下一球定胜负。",
+      "sections": [
+        {
+          "title": "每球得分",
+          "text": "每赢一球得 1 分，先到 11 分的队获胜。若现场限时，到点打完当前分，平分再打一球。"
+        },
+        {
+          "title": "发球顺序",
+          "text": "发球方分数为偶数从右区发，奇数从左区发。赢球得分并获得发球权。"
+        },
+        {
+          "title": "小组排名",
+          "text": "先比胜场。两队相同看直接交锋。三队各赢一场看净胜分之和，余两队同分再看交锋。"
+        },
+        {
+          "title": "三队净胜分相同",
+          "text": "各队从右区发一球，合法球离对角发球区前内角近者优先。并列再发，仍相同则抽签。"
+        }
+      ]
+    }
+  ],
+  "thirdTab": {
+    "tab": "技能卡",
+    "source": "skills.json",
+    "key": "rules"
+  },
+  "event": {
+    "participants": 24,
+    "courts": 2,
+    "groupCount": 4,
+    "teamSize": 2,
+    "teamsPerGroup": 3,
+    "groupMatches": 12,
+    "advancePerGroup": 1,
+    "knockoutMatches": 4,
+    "target": 11,
+    "cap": 11
+  },
+  "offlineAwards": {
+    "eligibleTeams": 8,
+    "luckyTeams": 3,
+    "others": 5,
+    "fourthRankConsolation": true,
+    "consolationTeams": 6,
+    "awardsPerPerson": 1
+  }
+}

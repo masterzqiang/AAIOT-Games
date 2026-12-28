@@ -1,0 +1,117 @@
+.scoreboard {
+  padding: 33rpx 30rpx 39rpx;
+}
+.team {
+  width: 44%;
+}
+.team > .num {
+  font-size: 48rpx;
+}
+.name {
+  font-weight: 850;
+  font-size: 34rpx;
+  min-height: 87rpx;
+  line-height: 1.27;
+  margin: 6rpx 0 12rpx;
+}
+.faces {
+  margin-bottom: 14rpx;
+}
+.photo {
+  width: 85rpx;
+  height: 85rpx;
+  border-radius: 50%;
+  border: 3rpx solid white;
+}
+.photo + .photo {
+  margin-left: -12rpx;
+}
+.members {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10rpx;
+  min-height: 75rpx;
+  font-size: 24rpx;
+}
+.versus {
+  position: absolute !important;
+  top: 20%;
+  left: 50%;
+  margin-left: -50rpx;
+  width: 100rpx;
+  text-align: center;
+  font-size: 42rpx;
+  color: #ffdf35;
+}
+.score-input {
+  border-radius: 26rpx;
+  background: white;
+  color: #102154;
+  height: 155rpx;
+  line-height: 155rpx;
+  font-size: 100rpx;
+  width: 100%;
+  font-weight: 900;
+  text-align: center;
+}
+.step {
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+.step button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  background: #ffffff26;
+  font-size: 46rpx;
+  font-weight: 750;
+  flex: 1;
+  min-height: 44px;
+}
+.step button + button {
+  background: #ffdf35;
+  color: #102154;
+}
+@media (min-aspect-ratio: 1/2) {
+  .heading {
+    padding: 12rpx 0 36rpx;
+  }
+  .scoreboard {
+    padding: 20rpx 28rpx 24rpx;
+  }
+  .team > .num {
+    font-size: 41rpx;
+  }
+  .name {
+    min-height: 76rpx;
+    margin: 0 0 8rpx;
+    font-size: 30rpx;
+  }
+  .photo {
+    width: 72rpx;
+    height: 72rpx;
+  }
+  .members {
+    min-height: 61rpx;
+    line-height: 1.25;
+  }
+  .score-input {
+    height: 112rpx;
+    line-height: 112rpx;
+    font-size: 80rpx;
+  }
+  .inset {
+    padding: 18rpx 24rpx;
+  }
+  .inset > .h3 {
+    display: none;
+  }
+  .mt {
+    margin-top: 18rpx;
+  }
+  .action {
+    margin-top: 26rpx;
+    min-height: 106rpx;
+  }
+}

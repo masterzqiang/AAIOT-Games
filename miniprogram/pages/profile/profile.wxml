@@ -1,0 +1,25 @@
+<view class="page with-dock">
+  <nav-head />
+  <view class="heading"><view class="title">搭档默契卡</view><view wx:if="{{p}}" class="pill solid">{{p.team.teamId}} 队</view></view>
+  <ui-state loading="{{loading}}" error="{{error}}" bind:again="load" />
+  <block wx:if="{{p}}">
+    <view class="ticket profile">
+      <view class="perfs"></view>
+      <view class="row who">
+        <view class="my-photo"><portrait avatar="{{p.me.avatar}}"/></view>
+        <view class="flex"><view class="sport clamp">{{p.me.name}}</view><view class="yellow bold mt-sm">{{p.me.no}} 号　/　我</view></view>
+      </view>
+      <view class="dash">
+        <view class="choices row wrap"><button wx:for="{{positions}}" wx:key="*this" data-v="{{item}}" class="{{item===position?'on':''}}" disabled="{{readonly}}" bindtap="positionTap">{{item}}</button></view>
+        <view class="choices row wrap"><button wx:for="{{skills}}" wx:key="value" data-i="{{index}}" class="{{item.on?'on':''}}" disabled="{{readonly}}" bindtap="shotTap">{{item.value}}</button></view>
+      </view>
+      <view class="writing"><textarea maxlength="240" disabled="{{readonly}}" value="{{intro}}" placeholder="给搭档留言，比如「我守前场」（选填）" bindinput="input" cursor-spacing="70" />
+      <view class="small {{count>60?'coral':'muted'}}">{{count}} / 60</view></view>
+    </view>
+    <view class="muted small tc mt">自愿填写，只有你和搭档能看到</view>
+    <view class="alert mt" wx:if="{{notice}}">{{notice}}<button class="nav-link" bindtap="load">重新读取已保存的偏好</button></view>
+    <button wx:if="{{!readonly}}" class="action mt-lg" bindtap="save" disabled="{{saving}}" loading="{{saving}}">保存我的偏好<view class="circle-icon"><image src="/assets/ui/check-white.svg"/></view></button>
+    <button class="nav-link mt" bindtap="back">返回搭档默契卡</button>
+  </block>
+  <tab-dock active="teams"/>
+</view>
